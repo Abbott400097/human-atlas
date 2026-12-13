@@ -11,32 +11,38 @@ const badge=b=>'<span class="tag '+e(b.kind)+'">'+labels[b.kind]+'</span>';
 const num=n=>n.toLocaleString('zh-CN');
 const c=(k)=>boards.filter(b=>b.kind===k).length;
 const when=new Date(built).toISOString().slice(0,10);
-const highlights = ['moma-photograph','se-robotics','chess-blitz','nobel-physics'].map(id=>byId.get(id)).filter(b=>b?.rows?.length);
+
 const card=b=>`<a class="card" href="#board/${encodeURIComponent(b.id)}"><strong>${e(b.name)}</strong><span class="mut">${e(b.group)}</span>${badge(b)}</a>`;
 const page=s=>'<section class="wrap page"><a href="#directory" class="breadcrumb">全部榜单</a>'+s+'</section>';
 const snapshot=b=>computed(b)?rankBoard(spec(b,b.rows,b.asOf??built)).rows:b.rows;
 function cover(b){
- if(!b?.rows?.length)return '';
- const top=snapshot(b).slice(0,3);
- return `<a class="feature" href="#board/${encodeURIComponent(b.id)}">
- <div class="coverline"><b>本期选榜</b><span>FORMULA 1</span></div>
- <img src="./globe.svg" width="900" height="302" alt="复古大奖赛赛车插画">
- <div class="headline"><h1>${e(b.name)}</h1><span>查看全榜</span></div>
- <div class="podium">${top.map(r=>`<div><span class="place">${String(r.rank).padStart(2,'0')}</span><span class="driver">${e(r.name)}</span><b>${num(r.score)}</b></div>`).join('')}</div></a>`;
+ const top=b?.rows?.length?snapshot(b).slice(0,3):[];
+ const release=b?.url?.split('/').at(-1);
+ return `<article class="main-board">
+ <div class="coverline"><b>01 / 竞技</b><span>站内可复算</span></div>
+ <h2>F1 大奖赛胜场</h2><p>按车手职业生涯正赛胜场排序，不校正参赛次数与年代。</p>
+ <table class="flag-table"><thead><tr><th scope="col">名次</th><th scope="col">车手</th><th scope="col">胜场</th></tr></thead>
+ <tbody>${top.map(r=>`<tr><td>${String(r.rank).padStart(2,'0')}</td><th scope="row">${e(r.name)}</th><td>${num(r.score)}</td></tr>`).join('')}</tbody></table>
+ <div class="flag-foot"><a href="#board/f1-racewins">完整榜单 ↗</a>${link(b.url,'F1DB '+release)}</div></article>`;
 }
-function highlight(b){
- const r=snapshot(b)[0];
- if(!r)return '';
- return `<a class="pick" href="#board/${encodeURIComponent(b.id)}">
- <div><strong>${e(b.name)}</strong><span>${e(b.metric)}</span></div>
- <div><b>${e(r.name)}</b><em>${e(b.kind==='record'?r.value:num(r.score))}</em></div></a>`;
+const picks=[
+ ['02 / 竞技','国际象棋 · 公开组','国际棋联发布的等级分榜，和线上平台快棋分分开。','FIDE · 官方榜单','https://ratings.fide.com/top_lists.phtml'],
+ ['03 / 纪录','女子百米 · 历史成绩','按合法风速下的比赛用时看历史成绩，不是赛季综合积分。','World Athletics · 官方榜单',byId.get('ath-100-women')?.url],
+ ['04 / 科学','诺贝尔物理学奖','按年份浏览获奖者和获奖工作，不给科学家排总名次。','Nobel Prize · 官方档案',null,'#board/nobel-physics'],
+ ['05 / 技艺','三阶魔方 · 平均成绩','看正式比赛中的多次还原成绩，不用个人视频纪录替代。','WCA · 官方榜单',byId.get('wca-333-average')?.url],
+];
+function flagship([label,title,desc,source,url,path]){
+ return `<article class="flag-pick"><div class="flag-kicker">${e(label)}</div><h3>${e(title)}</h3><p>${e(desc)}</p>${path?`<a class="link" href="${path}">${e(source)} ↗</a>`:link(url,source+' ↗')}</article>`;
 }
 function home(){
- v.innerHTML=`<div class="wrap"><div class="dateline"><b>人类名人堂</b><span>${num(boards.length)} 个领域　/　${c('ranked')+c('live')} 张计分榜</span><time>${when.replaceAll('-','.')}</time></div>
- <section class="edition">${cover(byId.get('f1-racewins'))}<aside>
- <div class="coverline"><b>跨领域速览</b><span>数据快照</span></div>
- ${highlights.map(highlight).join('')}
- </aside></section></div>`+directory();
+ v.innerHTML=`<div class="wrap">
+ <div class="dateline"><b>人类名人堂</b><span>${num(boards.length)} 个细分入口</span><time datetime="${when}" aria-label="目录快照日期">${when.replaceAll('-','.')}</time></div>
+ <section class="front-intro" aria-labelledby="front-title"><div><div class="flag-kicker">编选 / SELECTED LEADERBOARDS</div><h1 id="front-title">谁在各自领域做到顶尖？</h1><p>从能核查的成绩、纪录和成果开始。每张榜单有自己的口径，不给全人类算一个总分。</p></div><a href="#directory">浏览完整领域索引 ↓</a></section>
+ <section class="flag-edition" aria-label="精选人类榜单与纪录">${cover(byId.get('f1-racewins'))}<div class="flag-side">${picks.map(flagship).join('')}</div></section>
+ <section class="model-section" aria-labelledby="model-title"><div><div class="flag-kicker">对照观察 / MODEL BENCHMARKS</div><h2 id="model-title">大模型评测</h2><p>这里只比较模型，不把模型成绩计入人的排名。名次与更新日期以原站为准。</p></div><div class="model-links">
+ <article><h3>对话偏好</h3><p>看匿名对比中，用户更偏好哪个模型的回答。</p>${link('https://arena.ai/leaderboard/chat/text','Arena · Text ↗')}</article>
+ <article><h3>代理任务</h3><p>看代理在分配的任务中能否达到目标。</p>${link('https://arena.ai/leaderboard/agent/task-feedback','Arena · Task Outcome ↗')}</article></div></section>
+ </div>`+directory();
  bindDirectory();
 }
 const groups=[...new Set(boards.map(b=>b.group))].sort((a,b)=>a.localeCompare(b,'zh'));
