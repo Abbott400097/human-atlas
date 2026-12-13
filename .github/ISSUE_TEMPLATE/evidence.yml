@@ -1,0 +1,30 @@
+name: 榜单证据 / Ranking evidence
+description: Propose publicly verifiable evidence or report a correction. Not automatically scored.
+title: "[Evidence] "
+body:
+  - type: input
+    id: board
+    attributes:
+      label: Domain or board ID
+    validations:
+      required: true
+  - type: input
+    id: source
+    attributes:
+      label: Official results or public evidence URL
+    validations:
+      required: true
+  - type: textarea
+    id: claim
+    attributes:
+      label: What does the source verify, for whom, and when?
+      description: Do not include private contacts, personal documents, or unrelated demographics.
+    validations:
+      required: true
+  - type: checkboxes
+    id: scope
+    attributes:
+      label: Scope
+      options:
+        - label: I understand this issue is public and will not automatically change any ranking.
+          required: true

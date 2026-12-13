@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 302" fill="#171a18">
+<title>Grand Prix — a vintage open-wheel racer</title>
+<defs>
+<pattern id="grain" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(24)"><circle cx="2" cy="2" r="1.1"/></pattern>
+<pattern id="rib" width="5" height="8" patternUnits="userSpaceOnUse" patternTransform="skewX(-32)"><path d="M0 0h2v8H0z"/></pattern>
+<g id="wheel">
+<circle r="79"/><circle r="73" fill="none" stroke="#fcfcfa" stroke-dasharray="1 3" stroke-width="2"/>
+<circle r="54" stroke="#fcfcfa" stroke-width="1.7"/><circle r="46" fill="#fcfcfa"/>
+<circle r="39" fill="none" stroke="#171a18" stroke-width="14" stroke-dasharray="10.6 9.82"/>
+<circle r="29"/><circle r="24" fill="none" stroke="#fcfcfa"/><path d="M-6-21H6l-1 16 17 6-4 10L4 6l-12 14-9-7L-5 0z" fill="#fcfcfa"/><circle r="5"/>
+</g>
+</defs>
+<rect width="900" height="302" fill="#e5e9e9"/>
+<circle cx="598" cy="187" r="176" fill="#e5371d"/>
+<path d="M0 0H375L136 302H0Z" fill="url(#grain)" opacity=".22"/>
+<path d="M0 155H430M30 159H379M0 165H310M0 186H330M0 198H330M0 220H268M0 234H290M0 251H283M0 255H322M0 284H900" stroke="#171a18"/>
+<path d="M0 169H280L0 174ZM0 209H353L0 211ZM0 243H300L0 248ZM0 270H411L0 274Z"/>
+<path d="M0 280H900V302H0Z" fill="url(#rib)" opacity=".32"/>
+<ellipse cx="456" cy="276" rx="426" ry="5"/>
+<path d="M176 221L76 201L63 177L173 183L284 164L294 135H347L393 157L464 154Q492 135 514 144L696 181Q836 193 867 226L860 241L753 245L667 254L240 257Z"/>
+<path d="M258 180L326 163L414 169L504 149Q685 184 746 192L843 215L861 229L846 234L678 233L553 246L322 247Z" fill="#fcfcfa"/>
+<path d="M260 183L326 160L428 167L499 149Q659 178 725 190L855 215L587 195L443 206L322 202Z" fill="#e5371d"/>
+<path d="M320 214L381 213L368 237L304 237Z" fill="url(#rib)"/>
+<path d="M404 116Q407 71 440 76Q470 77 479 106L475 140L447 153L421 142Z" fill="#fcfcfa" stroke="#171a18" stroke-width="4"/>
+<path d="M425 100L478 99L484 116L449 117L441 112L418 109Z"/><path d="M413 89Q444 72 461 91L439 89L408 99Z" fill="#e5371d"/>
+<path d="M378 164L393 112L413 106L437 131L456 144L476 136L493 128L505 148L475 164Z"/>
+<path d="M476 153L507 119L545 149Z" fill="#fcfcfa" stroke="#171a18" stroke-width="2"/>
+<path d="M65 146H279L291 163H78L68 186H36L31 129H118V141H65Z"/><path d="M39 136H103V141H39Z" fill="#fcfcfa"/>
+<path d="M133 141H249V147H133ZM305 133L327 103H348L343 130L385 150L350 150Z"/>
+<path d="M351 113L359 143M363 111L368 142M373 113L378 142" stroke="#171a18" stroke-width="6"/>
+<path d="M547 197L709 214M535 244L712 202M543 241L686 220M300 231L177 201M283 202L175 184" stroke-width="5" stroke="#171a18"/>
+<path d="M745 243L825 227H877L883 259H801L781 252H712Z"/><path d="M790 244L875 237L877 251H800Z" fill="#e5371d"/>
+<ellipse cx="465" cy="206" rx="47" ry="37" fill="#fcfcfa"/>
+<path d="M425 227L438 185H451L443 208L462 185H476L468 210H477L474 220H465L462 228H451L454 220H429Z M468 228L481 185H495L487 208L503 185H516L508 210H516L513 220H505L502 228H491L494 220H474Z" transform="translate(63 18) scale(.85 .91)"/>
+<use href="#wheel" transform="translate(208 194) scale(1.08)"/><use href="#wheel" transform="translate(707 207) scale(.91)"/>
+</svg>

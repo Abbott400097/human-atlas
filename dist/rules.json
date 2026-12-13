@@ -1,0 +1,62 @@
+{
+  "version": "1.0.0",
+  "score_scope": "per-board only",
+  "status": [
+    "live",
+    "ranked",
+    "record",
+    "external",
+    "planned"
+  ],
+  "sources": {
+    "live": {
+      "source": "Lichess",
+      "ranking": "Rank within returned source sample using raw rating; equal values share rank",
+      "window": "active accounts as defined by Lichess",
+      "ties": "source defined"
+    },
+    "record": {
+      "source": "Nobel Prize API",
+      "ranking": null,
+      "sort": "award year descending; display no rank"
+    },
+    "external": {
+      "ranking": null,
+      "official_source_only": true
+    },
+    "planned": {
+      "ranking": null,
+      "status": "insufficient evidence"
+    },
+    "ranked": {
+      "ranking": "Recompute within the imported and explicitly described data window",
+      "direction": "per-board",
+      "no_silent_imputation": true
+    }
+  },
+  "evidence_required": [
+    "field",
+    "person",
+    "url",
+    "claim"
+  ],
+  "evidence_default": "unreviewed",
+  "personal_private_contact_data": "do not submit",
+  "objective": {
+    "ties": "competition ranking; equal metrics share rank (1,1,3)",
+    "snapshot_comparison": "same board, rule version, metric, direction, scope, unit, window and source; previous must predate current",
+    "eligibility": "trusted source or explicitly verified and approved community evidence; duplicates held for review",
+    "cross_domain_score": null
+  },
+  "subjective_panel": {
+    "launched": false,
+    "dimensions": {
+      "craft": 40,
+      "originality": 30,
+      "impact": 30
+    },
+    "scale": "0–4 anchored per criterion, median per criterion",
+    "minimum_independent_reviewers": 5,
+    "hold": "duplicates or interquartile range >=2 in any dimension"
+  }
+}
