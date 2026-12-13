@@ -28,8 +28,8 @@ function cover(b){
 const picks=[
  ['02 / 竞技','国际象棋 · 公开组','国际棋联发布的等级分榜，和线上平台快棋分分开。','FIDE · 官方榜单','https://ratings.fide.com/top_lists.phtml'],
  ['03 / 纪录','女子百米 · 历史成绩','按合法风速下的比赛用时看历史成绩，不是赛季综合积分。','World Athletics · 官方榜单',byId.get('ath-100-women')?.url],
- ['04 / 科学','诺贝尔物理学奖','按年份浏览获奖者和获奖工作，不给科学家排总名次。','Nobel Prize · 官方档案',null,'#board/nobel-physics'],
- ['05 / 技艺','三阶魔方 · 平均成绩','看正式比赛中的多次还原成绩，不用个人视频纪录替代。','WCA · 官方榜单',byId.get('wca-333-average')?.url],
+ ['04 / 科学','诺贝尔物理学奖','按年份浏览获奖者，不给科学家排总名次。','Nobel Prize · 官方档案',null,'#board/nobel-physics'],
+ ['05 / 技艺','三阶魔方 · 平均成绩','以正式赛事的五次还原计算，去掉最快和最慢后取平均。','WCA · 官方榜单',byId.get('wca-333-average')?.url],
 ];
 function flagship([label,title,desc,source,url,path]){
  return `<article class="flag-pick"><div class="flag-kicker">${e(label)}</div><h3>${e(title)}</h3><p>${e(desc)}</p>${path?`<a class="link" href="${path}">${e(source)} ↗</a>`:link(url,source+' ↗')}</article>`;
@@ -39,9 +39,6 @@ function home(){
  <div class="dateline"><b>人类名人堂</b><span>${num(boards.length)} 个细分入口</span><time datetime="${when}" aria-label="目录快照日期">${when.replaceAll('-','.')}</time></div>
  <section class="front-intro" aria-labelledby="front-title"><div><div class="flag-kicker">编选 / SELECTED LEADERBOARDS</div><h1 id="front-title">谁在各自领域做到顶尖？</h1><p>从能核查的成绩、纪录和成果开始。每张榜单有自己的口径，不给全人类算一个总分。</p></div><a href="#directory">浏览完整领域索引 ↓</a></section>
  <section class="flag-edition" aria-label="精选人类榜单与纪录">${cover(byId.get('f1-racewins'))}<div class="flag-side">${picks.map(flagship).join('')}</div></section>
- <section class="model-section" aria-labelledby="model-title"><div><div class="flag-kicker">对照观察 / MODEL BENCHMARKS</div><h2 id="model-title">大模型评测</h2><p>这里只比较模型，不把模型成绩计入人的排名。名次与更新日期以原站为准。</p></div><div class="model-links">
- <article><h3>对话偏好</h3><p>看匿名对比中，用户更偏好哪个模型的回答。</p>${link('https://arena.ai/leaderboard/chat/text','Arena · Text ↗')}</article>
- <article><h3>代理任务</h3><p>看代理在分配的任务中能否达到目标。</p>${link('https://arena.ai/leaderboard/agent/task-feedback','Arena · Task Outcome ↗')}</article></div></section>
  </div>`+directory();
  bindDirectory();
 }

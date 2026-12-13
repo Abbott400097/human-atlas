@@ -134,9 +134,9 @@ footer b{font-size:19px}
 .front-intro{display:flex;justify-content:space-between;gap:24px;align-items:end;padding:38px 0 30px}
 .flag-kicker{font:600 12px/1.4 var(--type);letter-spacing:.08em;color:var(--red)}
 .front-intro h1{margin:9px 0 10px;font-size:clamp(30px,4vw,54px)}
-.front-intro p,.main-board p,.flag-pick p,.model-section p{color:var(--mut)}
+.front-intro p,.main-board p,.flag-pick p{color:var(--mut)}
 .front-intro>a{white-space:nowrap;font-size:14px;text-decoration:underline;text-underline-offset:5px}
-.flag-edition{border-top:2px solid var(--ink);display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr)}
+.flag-edition{border-top:2px solid var(--ink);display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);margin-bottom:30px}
 .main-board{padding:20px 28px 16px 0;min-width:0}
 .main-board h2{margin:3px 0 6px}
 .flag-table{width:100%;border-collapse:collapse;text-align:left;margin-top:20px;font-size:16px}
@@ -151,10 +151,7 @@ footer b{font-size:19px}
 .flag-pick{padding:20px 16px 15px;margin:0;overflow-wrap:anywhere}
 .flag-pick:nth-child(even){border-left:1px solid var(--line)}
 .flag-pick:nth-child(n+3){border-top:1px solid var(--line)}
-.flag-pick h3,.model-links h3{margin:.45em 0 .3em;font-size:18px;line-height:1.26}
-.flag-pick p,.model-links p{font-size:14px;margin-bottom:9px}
-.flag-pick a,.model-links a{font-size:13px}
-.model-section{border-block:1px solid var(--line);display:grid;grid-template-columns:minmax(0,.75fr) minmax(0,1fr);gap:30px;padding:22px 0;margin:18px 0 32px}
-.model-section h2{margin:5px 0}
-.model-links{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}
-@media(max-width:760px){.front-intro{display:block;padding:24px 0}.front-intro>a{display:inline-block;margin-top:12px}.flag-edition,.model-section{grid-template-columns:1fr}.main-board{padding-right:0}.flag-side{border:0;border-top:1px solid var(--line)}.flag-pick:nth-child(odd){padding-left:0}.model-section{gap:10px}}
+.flag-pick h3{margin:.45em 0 .3em;font-size:18px;line-height:1.26}
+.flag-pick p{font-size:14px;margin-bottom:9px}
+.flag-pick a{font-size:13px}
+@media(max-width:760px){.front-intro{display:block;padding:24px 0}.front-intro>a{display:inline-block;margin-top:12px}.flag-edition{grid-template-columns:1fr}.main-board{padding-right:0}.flag-side{border:0;border-top:1px solid var(--line)}.flag-pick:nth-child(odd){padding-left:0}}
