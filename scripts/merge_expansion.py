@@ -1,0 +1,19 @@
+"""Preserve the full directory, replacing existing external shells by matching IDs."""
+import json
+from pathlib import Path
+root=Path(__file__).resolve().parents[1]
+def expansion(boards):
+    seen={b['id']:b for b in boards}
+    for filename in ('wca-boards.json','olympic-boards.json'):
+        rows=json.loads((root/'snapshots'/filename).read_text())
+        for board in rows:
+            assert board['kind']=='ranked' and board['rows'] and board.get('attribution')
+            old=seen.get(board['id'])
+            assert old is None or old['kind']=='external' or old.get('edition')=='2026-12-expansion',board['id']
+            seen[board['id']]={**board,'edition':'2026-12-expansion'}
+    return list(seen.values())
+if __name__=='__main__':
+    dest=root/'dist'/'catalog.json'
+    data=json.loads(dest.read_text())
+    data['boards']=expansion(data['boards'])
+    dest.write_text(json.dumps(data,ensure_ascii=False,separators=(',',':')))

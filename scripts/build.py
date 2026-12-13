@@ -1,4 +1,5 @@
 from pathlib import Path
+from merge_expansion import expansion
 import datetime,json,re
 root=Path(__file__).resolve().parents[1]
 def load(name): return json.loads((root/'data'/name).read_text())
@@ -55,5 +56,6 @@ if extra.exists():
  imported=load('additional-boards.json')
  assert isinstance(imported,list) and imported and all(b.get('kind')=='ranked' and b.get('rows') for b in imported)
  out.extend(imported)
+out=expansion(out)
 assert len(out)==len({b['id'] for b in out}) and len(out)>1100
 (root/'dist'/'catalog.json').write_text(json.dumps(dict(boards=out,built=datetime.datetime.now(datetime.timezone.utc).replace(microsecond=0).isoformat()),ensure_ascii=False,separators=(',',':')))

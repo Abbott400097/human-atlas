@@ -16,3 +16,21 @@ test('each live or ranked board is reproducible without a third-party browser ca
   assert.equal(result.rows[0].rank,1,b.id);
  }
 });
+test('new human boards retain provenance and correctly separate official results from trial points',()=>{
+ const newBoards=boards.filter(b=>b.edition==='2026-12-expansion');
+ assert.equal(newBoards.length,59);
+ const a=newBoards.find(b=>b.id==='wca-333-average');
+ assert.equal(a.rows[0].value,3.51);
+ assert.match(a.rows[0].name,/王艺衡/);
+ assert.equal(a.direction,'asc');
+ assert.match(a.attribution,/2026-12-13/);
+ assert.equal(newBoards.find(b=>b.id==='wca-333fm-average').unit,'步');
+ const art=newBoards.find(b=>b.id==='olympic-art-painting');
+ assert.equal(art.ruleStatus,'trial');
+ const r=rankBoard(art).rows;
+ assert.deepEqual(r.slice(0,2).map(x=>[x.rank,x.score]),[[1,6],[1,6]]);
+ for(const board of newBoards){
+  assert.equal(new Set(board.rows.map(r=>r.id)).size,board.rows.length);
+  assert.ok(board.attribution);
+ }
+});

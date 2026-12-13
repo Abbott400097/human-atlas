@@ -155,3 +155,7 @@ footer b{font-size:19px}
 .flag-pick p{font-size:14px;margin-bottom:9px}
 .flag-pick a{font-size:13px}
 @media(max-width:760px){.front-intro{display:block;padding:24px 0}.front-intro>a{display:inline-block;margin-top:12px}.flag-edition{grid-template-columns:1fr}.main-board{padding-right:0}.flag-side{border:0;border-top:1px solid var(--line)}.flag-pick:nth-child(odd){padding-left:0}}
+
+.expansion-strip{display:flex;gap:8px 18px;flex-wrap:wrap;padding:12px 0;border-top:1px solid var(--line);margin-bottom:20px;font-size:14px}
+.score-detail{display:block;font:12px/1.4 var(--type);color:var(--mut);white-space:normal;margin-top:4px}
+.source-note{max-width:850px;line-height:1.6;overflow-wrap:anywhere}
