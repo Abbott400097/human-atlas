@@ -34,3 +34,28 @@ test('new human boards retain provenance and correctly separate official results
   assert.ok(board.attribution);
  }
 });
+test('editorial awards and contribution credits stay outside numeric ranking',()=>{
+ const records=boards.filter(b=>b.edition==='editorial-2026-12');
+ assert.equal(records.length,5);
+ for(const b of records){
+  assert.equal(b.kind,'record'); assert.ok(b.nameEn&&b.descEn&&b.metricEn&&b.attributionEn&&b.url.startsWith('https://'),b.id);
+  assert.ok(b.rows.every(r=>r.rank===undefined&&r.link.startsWith('https://')&&r.detailEn),b.id);
+ }
+ const chopin=records.find(b=>b.id==='chopin-2025-jury');
+ assert.deepEqual(chopin.rows.map(r=>[r.officialPrize,r.publishedScore]),[[1,22.43],[2,22.15],[3,21.45]]);
+ assert.match(chopin.descEn,/shared fifth prize/);
+ const cabinet=records.find(b=>b.id==='worldskills-lyon-2024-cabinetmaking');
+ assert.match(cabinet.descEn,/740 all received silver/);
+ const wca=boards.find(b=>b.id==='wca-333-average');
+ assert.match(wca.rows[0].evidence,/HefeiCubingLeague3x3III2026/);
+});
+test('published records and rankings have English metadata without changing original names',()=>{
+ const published=boards.filter(x=>x.kind!=='planned');
+ for(const b of published){
+  assert.ok(b.nameEn&&b.descEn,b.id);
+  assert.doesNotMatch(b.descEn,/\p{Script=Han}/u,b.id);
+ }
+ const leader=boards.find(b=>b.id==='wca-333-average').rows[0];
+ assert.match(leader.name,/王艺衡/);
+ assert.match(leader.detailEn,/3\.68 \+ 3\.41 \+ 3\.45/);
+});

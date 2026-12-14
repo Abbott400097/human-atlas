@@ -25,3 +25,9 @@
 - WCA 导出许可不是项目的 MIT 许可证。每个 WCA 榜显示 [WCA 要求的来源、所有方和导出日期](https://www.worldcubeassociation.org/export/results)。使用 `python3 scripts/import_wca.py /path/to/official.tsv.zip`，只保留公开姓名、WCA ID、成绩和证据。无需公开原始大包；也可按脚本内标定的范围读取固定 ZIP。
 - Chester Ismay, [olympicAthletes 固定版本](https://github.com/moderndive/olympicAthletes/tree/aa4e1b61718cb8c2e698d2b81ce75737e8c6d87a)，CC BY 4.0。上游 [R. Griffin / Olympic_history](https://github.com/rgriff23/Olympic_history) 与 [OlyMADMen / Olympedia](https://www.olympedia.org/)。Human Atlas 对样本进行了过滤、聚合和试行计分。原始资料可能存在漏项、旧姓名拼写或未覆盖的组别；不用源代码包的运动员 ID 猜 Olympedia 链接。用 `pyreadr` 和 `python3 scripts/import_olympics.py /path/to/olympic_athletes.rda` 复算。
 - `snapshots/` 为带来源、日期、计分规则和署名的发布快照。`python3 scripts/merge_expansion.py` 合并到已构建目录；标准构建也会搬入这批快照，不把导出日写成每次网站刷新日期。
+
+## 官方奖项和贡献档案，不走排名引擎
+
+- **评委会奖项（jury prizes）**：名次以组织方的奖项为准，公布分数是另一字段。2025 肖邦钢琴比赛中，Piotr Alexewicz（21.03）和 Vincent Ong（21.01）同获第五奖。站内只摘取前三奖，保留原始奖项和分值，完整结果到[官方文件](https://storage.nifc.pl/web_files/_plik/file_manager_pmp/files/883961_Chopin_Competition_2025_results.pdf#page=5)核查。类似地，里昂 2024 世界技能大赛家具制作项目的三位银奖得主成绩不同，没有从次高分推断银牌或铜牌。
+- **作品与署名（work and credits）**：印度国家电影奖按类别记录剪辑师和获奖作品；RBO Hand 2 记录共同作者，不推断贡献比例；2023 诺贝尔物理学奖记录三人的不同实验贡献，不用实验量值给人排序。
+- 这些来源的完整结果和媒体并未镜像。每条精选只录可核验的少量事实及来源链接；项目代码使用 MIT，不是对上游资料的再授权。

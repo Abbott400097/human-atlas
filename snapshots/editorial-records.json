@@ -1,0 +1,180 @@
+[
+  {
+    "id": "chopin-2025-jury",
+    "name": "钢琴演奏 · 2025 肖邦国际钢琴比赛",
+    "nameEn": "Piano · 2025 Chopin Competition",
+    "alias": "Piano · 2025 Chopin Competition",
+    "group": "艺术与传播",
+    "kind": "record",
+    "source": "Fryderyk Chopin Institute",
+    "url": "https://www.chopincompetition.pl/en/newsroom/eric-lu-wins-the-19th-chopin-competition?id=131&type=news",
+    "desc": "84 位演奏者参赛，11 人进决赛。以下是评委会公布的前三项奖，不是本站按分数重排。Piotr Alexewicz（21.03）与 Vincent Ong（21.01）同获第五奖，说明分数和最终奖项是两件事。",
+    "descEn": "84 pianists competed; 11 reached the final. These are the jury’s first three prizes, not an Atlas ranking. Piotr Alexewicz (21.03) and Vincent Ong (21.01) shared fifth prize despite different published scores.",
+    "metric": "评委会奖项",
+    "metricEn": "Jury prize",
+    "attribution": "资料：弗里德里克·肖邦研究院。只展示前三项奖，完整名单请看原始结果。",
+    "attributionEn": "Source: Fryderyk Chopin Institute. Podium highlights only; see the official verdict for the full results.",
+    "rows": [
+      {
+        "name": "Eric Lu",
+        "value": "第一奖",
+        "detail": "公布分数 22.43",
+        "detailEn": "Published score: 22.43",
+        "link": "https://storage.nifc.pl/web_files/_plik/file_manager_pmp/files/883961_Chopin_Competition_2025_results.pdf#page=5",
+        "officialPrize": 1,
+        "publishedScore": 22.43,
+        "valueEn": "First prize"
+      },
+      {
+        "name": "Kevin Chen",
+        "value": "第二奖",
+        "detail": "公布分数 22.15",
+        "detailEn": "Published score: 22.15",
+        "link": "https://storage.nifc.pl/web_files/_plik/file_manager_pmp/files/883961_Chopin_Competition_2025_results.pdf#page=5",
+        "officialPrize": 2,
+        "publishedScore": 22.15,
+        "valueEn": "Second prize"
+      },
+      {
+        "name": "Zitong Wang",
+        "value": "第三奖",
+        "detail": "公布分数 21.45",
+        "detailEn": "Published score: 21.45",
+        "link": "https://storage.nifc.pl/web_files/_plik/file_manager_pmp/files/883961_Chopin_Competition_2025_results.pdf#page=5",
+        "officialPrize": 3,
+        "publishedScore": 21.45,
+        "valueEn": "Third prize"
+      }
+    ],
+    "rawSource": "https://storage.nifc.pl/web_files/_plik/file_manager_pmp/files/883961_Chopin_Competition_2025_results.pdf#page=5"
+  },
+  {
+    "id": "india-national-film-editing-2024",
+    "name": "电影剪辑 · 印度国家电影奖",
+    "nameEn": "Film editing · India’s National Film Awards",
+    "alias": "Film editing · India’s National Film Awards",
+    "group": "艺术与传播",
+    "kind": "record",
+    "source": "Press Information Bureau, Government of India",
+    "url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2286143&lang=1&reg=3",
+    "desc": "第 72 届印度国家电影奖，参评年份 2024，2026 年公布。剧情长片部门和非长片部门各有剪辑奖，不互相排名。",
+    "descEn": "The 72nd National Film Awards cover eligibility year 2024 and were announced in 2026. Feature and non-feature editing awards are separate, with no ranking between them.",
+    "metric": "获奖作品",
+    "metricEn": "Awarded work",
+    "attribution": "来源：印度政府新闻信息局（Press Information Bureau, Government of India）。按获奖类别展示署名。",
+    "attributionEn": "Source: Press Information Bureau, Government of India. Credits are shown by award category.",
+    "rows": [
+      {
+        "name": "R. Kalaivannan",
+        "value": "Amaran",
+        "detail": "最佳剪辑 · 长片",
+        "detailEn": "Best Editing · Feature",
+        "link": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2286143&lang=1&reg=3"
+      },
+      {
+        "name": "Manvir Jasrotia",
+        "value": "NDA",
+        "detail": "最佳剪辑 · 非长片",
+        "detailEn": "Best Editing · Non-feature",
+        "link": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2286143&lang=1&reg=3"
+      }
+    ]
+  },
+  {
+    "id": "rss-rbo-hand-2",
+    "name": "灵巧操作 · RBO Hand 2",
+    "nameEn": "Dexterous manipulation · RBO Hand 2",
+    "alias": "Dexterous manipulation · RBO Hand 2",
+    "group": "计算与工程",
+    "kind": "record",
+    "source": "Science of Intelligence · RSS 2026 award report",
+    "url": "https://www.scienceofintelligence.de/what-a-robotic-hand-can-teach-us-about-intelligence-scioi-spokesperson-oliver-brock-receives-test-of-time-award-rss/",
+    "desc": "Raphael Deimel 和 Oliver Brock 共同署名 2014 年论文与公开设计；该论文获 2026 年 RSS 时间检验奖。公开署名未划分个人分工，不给个人计分。",
+    "descEn": "Raphael Deimel and Oliver Brock share credit on the 2014 paper and public design files. The paper received the 2026 RSS Test of Time Award. These shared credits do not establish each person’s role or score.",
+    "metric": "共同署名成果",
+    "metricEn": "Shared credit",
+    "attribution": "2014 年论文与 TU Berlin 公开设计包均可核验；不转载设计文件。",
+    "attributionEn": "The 2014 paper and the TU Berlin design deposit both preserve the credits; the files are not mirrored.",
+    "rows": [
+      {
+        "name": "Raphael Deimel",
+        "value": "RBO Hand 2",
+        "detail": "2014 年论文 · 共同作者",
+        "detailEn": "2014 paper · co-author",
+        "link": "https://roboticsproceedings.org/rss10/p18.html"
+      },
+      {
+        "name": "Oliver Brock",
+        "value": "RBO Hand 2",
+        "detail": "公开设计包 · 共同署名",
+        "detailEn": "Public design deposit · shared credit",
+        "link": "https://depositonce.tu-berlin.de/items/8b6c48a6-dcc1-4466-8eda-cb0df6136b1b/full"
+      }
+    ]
+  },
+  {
+    "id": "worldskills-lyon-2024-cabinetmaking",
+    "name": "家具制作 · 2024 里昂世界技能大赛",
+    "nameEn": "Cabinetmaking · WorldSkills Lyon 2024",
+    "alias": "Cabinetmaking · WorldSkills Lyon 2024",
+    "group": "建筑与手工艺",
+    "kind": "record",
+    "source": "WorldSkills International",
+    "url": "https://api.worldskills.org/resources/download/23576?l=en#page=36",
+    "desc": "这是 2024 年里昂赛事的家具制作项目，不是全球木工能力榜。Yun-Rong Tsai 获金奖；三位得分分别为 742、741、740 的参赛者均获银奖，不补设铜奖。",
+    "descEn": "Cabinetmaking results from the 2024 Lyon competition, not a world ranking of craftspeople. Yun-Rong Tsai won gold; the competitors scoring 742, 741, and 740 all received silver. No bronze is inferred.",
+    "metric": "官方奖牌",
+    "metricEn": "Official medal",
+    "attribution": "来源：WorldSkills International，里昂 2024 官方结果，第 36 页。",
+    "attributionEn": "Source: WorldSkills International, Lyon 2024 official results, page 36.",
+    "rows": [
+      {
+        "name": "Yun-Rong Tsai",
+        "value": "金奖",
+        "detail": "公布分数 750",
+        "detailEn": "Published score: 750",
+        "link": "https://api.worldskills.org/resources/download/23576?l=en#page=36",
+        "valueEn": "Gold"
+      }
+    ]
+  },
+  {
+    "id": "nobel-2023-attosecond-physics",
+    "name": "阿秒物理 · 2023 诺贝尔物理学奖",
+    "nameEn": "Attosecond physics · 2023 Nobel Prize",
+    "alias": "Attosecond physics Nobel Physics",
+    "group": "科学与环境",
+    "kind": "record",
+    "source": "Nobel Prize",
+    "url": "https://www.nobelprize.org/uploads/2023/10/press-physicsprize2023.pdf#page=1",
+    "desc": "三位得主的实验贡献不同。250 和 650 阿秒描述不同实验，不是用来比较科学家能力的分数。",
+    "descEn": "The three laureates made different experimental contributions. 250 and 650 attoseconds describe different experiments, not a ranking of researchers.",
+    "metric": "获奖年份",
+    "metricEn": "Award year",
+    "attribution": "来源：瑞典皇家科学院颁奖新闻稿。按贡献展示，不分先后。",
+    "attributionEn": "Source: Royal Swedish Academy of Sciences prize announcement. Contributions are not ranked.",
+    "rows": [
+      {
+        "name": "Anne L’Huillier",
+        "value": 2023,
+        "detail": "发现稀有气体中产生的高次谐波",
+        "detailEn": "Observed high-order harmonics in noble gases",
+        "link": "https://www.nobelprize.org/uploads/2023/10/press-physicsprize2023.pdf#page=1"
+      },
+      {
+        "name": "Pierre Agostini",
+        "value": 2023,
+        "detail": "产生并观测约 250 阿秒的光脉冲序列",
+        "detailEn": "Generated and investigated a train of 250-attosecond light pulses",
+        "link": "https://www.nobelprize.org/uploads/2023/10/press-physicsprize2023.pdf#page=1"
+      },
+      {
+        "name": "Ferenc Krausz",
+        "value": 2023,
+        "detail": "分离出持续约 650 阿秒的单个光脉冲",
+        "detailEn": "Isolated a single 650-attosecond light pulse",
+        "link": "https://www.nobelprize.org/uploads/2023/10/press-physicsprize2023.pdf#page=1"
+      }
+    ]
+  }
+]

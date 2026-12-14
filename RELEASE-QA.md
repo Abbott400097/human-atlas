@@ -1,0 +1,22 @@
+# Editorial edition · release review
+
+The home page leads with a documented person and achievement. Six original illustrations frame different kinds of evidence; illustrations are decorative, not data visualizations. An official jury prize, a measured standing, a professional award, and a shared work credit are visually distinct and do not use a common score.
+
+## What changed after independent first-run review
+
+| Check | Before | Verified on the revision |
+| --- | --- | --- |
+| Find a person | Hamilton and 王艺衡 returned no results | Both find indexed results; the index says it only searches loaded names |
+| Verify the 3×3 average | Generic world-ranking link | Exact Hefei final, 3.51 s, with the three counted solves shown |
+| Return after opening a result | Query stayed, but focus and scroll reset | Keyboard returns to the same card and query, including after reloading the detail page |
+| Switch language | No switch | UI and published board metadata switch without leaving the detail route; original names and official sources are preserved |
+| Read at narrow widths | Not measured | Visual and interaction review in desktop Chromium at effective widths of 305 and 375 CSS pixels; fixed an English film plate overflow at the narrower width |
+
+The updated tree passes 13 catalog/ranking regression tests. An independent reviewer used the site without seeing the implementation brief. The mobile checks used desktop browser viewports, not physical phones. This is not a full accessibility audit, real-user study, or award jury submission.
+
+## Coverage and open gaps
+
+- 1,247 directory entries, including 1,134 proposed fields; the default published index contains 84 computed snapshots, 13 Lichess feeds, 11 archives, and 5 external indexes. Proposals are not ranks.
+- More non-sports fields need independent sources with verified coverage and reuse rights. Good candidates are trades, conservation, medicine, and different regional arts; neither organization names nor account handles should be passed off as verified individuals.
+- Editorial records currently highlight selected awards or credits, not every entrant or contributor. Shared credit is not evidence of equal contribution.
+- Evidence intake remains local export and optional public issue filing, not a staffed moderation or correction system. Do not claim ongoing human review or live refresh for fixed snapshots.
