@@ -1,6 +1,5 @@
 import {rankBoard} from './scoring.mjs';
 import {t,toggle,group,metric,unit,name,english,description} from './locale.js';
-import {art} from './plates.js?v=hall-1';
 const $=s=>document.querySelector(s),v=$('#view');
 const data=await fetch('./catalog.json').then(r=>{if(!r.ok)throw Error('catalog');return r.json()}).catch(()=>null);
 if(!data){v.innerHTML='<p class="wrap">请刷新重试。 / Please reload to retry.</p>';throw Error('catalog unavailable')}
@@ -16,21 +15,42 @@ const when=new Date(built).toISOString().slice(0,10);
 const page=s=>'<section class="wrap page"><a href="#directory" class="breadcrumb">← '+t('领域索引','Index')+'</a>'+s+'</section>';
 const base='https://github.com/Abbott400097/human-atlas';
 const features=['chopin-2025-jury','f1-racewins','wca-333-average','india-national-film-editing-2024','nobel-2023-attosecond-physics','rss-rbo-hand-2'];
+// Each register has its own unit and scope. Prize and credit rows retain source order.
+const publishedGroups=[...new Set(boards.filter(b=>b.kind!=='planned').map(b=>b.group))].map(g=>[g,boards.filter(b=>b.group===g&&b.kind!=='planned').length]).sort((a,b)=>b[1]-a[1]);
+const fields=()=>[
+ ['nobel-2023-attosecond-physics',t('阿秒物理','Attosecond physics'),t('2023 诺贝尔物理学奖 · 共同得主','2023 Nobel Prize in Physics · Co-laureates'),r=>t(r.detail,r.detailEn)],
+ ['wca-333-average',t('魔方速拧','Speedcubing'),t('WCA · 三阶五次平均用时','WCA · 3×3×3 average of five'),r=>r.value.toFixed(2)+t(' 秒',' s')],
+ ['chopin-2025-jury',t('钢琴演奏','Piano'),t('2025 肖邦国际钢琴比赛 · 评委会授奖','2025 Chopin Competition · Jury awards'),r=>t(r.value,r.valueEn)],
+ ['f1-racewins',t('一级方程式','Formula 1'),t('F1DB · 车手生涯大奖赛胜场','F1DB · Career Grand Prix victories'),r=>r.value+t(' 胜',' wins')],
+ ['rss-rbo-hand-2',t('机器人学','Robotics'),t('RSS 2026 时间检验奖 · 论文共同作者','RSS 2026 Test of Time · Paper co-authors'),r=>r.value+' · 2014'],
+ ['india-national-film-editing-2024',t('电影剪辑','Film editing'),t('第 72 届印度国家电影奖 · 最佳剪辑','72nd Indian National Film Awards · Editing'),r=>r.value+' · '+t(r.detail,r.detailEn).split(' · ').at(-1)]
+];
+function register([id,title,context,result]){
+ const b=byId.get(id);
+ if(!b?.rows?.length)return '';
+ const ranked=b.kind==='ranked';
+ const people=(ranked?rankBoard(spec(b,b.rows,b.asOf??built)).rows:b.rows).slice(0,3);
+ const url='#board/'+id;
+ return `<section class="register" aria-labelledby="reg-${id}"><h2 id="reg-${id}"><a id="open-${id}" href="${url}">${title}<span class="open-label">${ranked?t('完整榜单','Standings'):t('完整档案','Archive')} →</span></a></h2>
+ <p>${context}</p>
+ ${people.map((r,i)=>{
+ const n=r.name.match(/^(.+?) \((.+)\)$/);
+ const person=n?t(n[2],n[1]):r.name;
+ const proof=id==='wca-333-average'?r.evidence:r.link;
+ return `<div class="entry"><a class="result" id="read-${id}-${i}" href="${url}">${ranked?'<span class="position">'+pad(r.rank)+'</span>':''}<strong>${e(person)}</strong><span class="outcome${ranked?' measured':''}">${e(result(r))}</span></a><a class="proof" href="${safe(proof||b.url)}" target="_blank" rel="noopener noreferrer" aria-label="${e(person)} · ${t('查看原始来源（新窗口）','Open source (new window)')}" title="${e(b.source)}">${t('来源','Source')} ↗</a></div>`;
+ }).join('')}</section>`;
+}
 function home(){
- const works=[
- ['chopin-2025-jury',t('钢琴演奏','Piano'),'Eric Lu',t('2025 肖邦国际钢琴比赛','Chopin Competition, 2025'),t('第一奖','First prize'),t('评委会授奖','Jury awards')],
- ['nobel-2023-attosecond-physics',t('阿秒物理','Attosecond physics'),'Anne L’Huillier',t('2023 诺贝尔物理学奖','Nobel Prize in Physics, 2023'),t('共同得主','Co-laureate'),t('诺奖档案','Nobel archive')],
- ['wca-333-average',t('魔方速拧','Speedcubing'),t('王艺衡','Yiheng Wang'),t('三阶魔方 · 五次还原','3×3×3 cube, five solves'),t('平均 3.51 秒','3.51 s average'),t('WCA 成绩榜','WCA standings')],
- ['worldskills-lyon-2024-cabinetmaking',t('家具制作','Cabinetmaking'),'Yun-Rong Tsai',t('2024 里昂世界技能大赛','WorldSkills Lyon, 2024'),t('金牌 · 750 分','Gold · 750 points'),t('官方成绩册','Official results')]
- ];
- v.innerHTML=`<section class="hall" aria-labelledby="hall-title"><div class="wrap">
- <h1 id="hall-title">${t('人类名人堂','Hall of Fame')}</h1>
- <div class="arcade">${works.map(([id,field,person,event,award,source],i)=>`<a class="alcove" href="#board/${id}" id="hall-${i}">
- <div class="vault">${art(i)}</div><span class="discipline">${field}</span>
- <h2>${person}</h2><p>${event}<br><strong>${award}</strong></p>
- <span class="citation">${source} <span aria-hidden="true">→</span></span></a>`).join('')}</div>
- <p class="inscription">${t('人物并列陈列，仅在各自领域内排名或授奖。','Each field has its own awards or standings. There is no overall ranking.')}</p></div></section>`+directory();
- $('.arcade').onclick=ev=>{const a=ev.target.closest('.alcove');if(a)history.replaceState({scroll:window.scrollY,anchor:a.id,atlasFilters:{...filters}},'')};
+ const total=boards.length-count('planned');
+ v.innerHTML=`<section class="wrap hall" aria-labelledby="hall-title">
+ <div class="mast"><h1 id="hall-title">${t('人类名人堂','Hall of Fame')}</h1><p>${t('六项精选 · 各领域独立排名或授奖。','Six selections · No cross-field ranking.')}</p><time datetime="${when}">${t('数据快照','Snapshot')}　${when}</time></div>
+ <div class="jump" role="group" aria-label="${t('按领域浏览','Browse by field')}">
+ <a id="browse-all" href="#field/all">${t('全部已收录','Published')} <b>${total}</b></a>
+ ${publishedGroups.map(([g,n],i)=>`<a id="browse-${i}" href="#field/${encodeURIComponent(g)}">${e(group(g))} <b>${n}</b></a>`).join('')}</div>
+ <div class="registers">${fields().map(register).join('')}</div></section>`+directory();
+ $('.hall').onclick=ev=>{const a=ev.target.closest('a[id]');
+ if(a&&a.hash===location.hash&&!ev.ctrlKey&&!ev.metaKey&&!ev.shiftKey&&!ev.altKey){ev.preventDefault();history.replaceState(null,'');route();return}
+ if(a)history.replaceState({scroll:window.scrollY,anchor:a.id,atlasFilters:{...filters}},'')};
  bindDirectory();
 }
 const groups=[...new Set(boards.map(b=>b.group))].sort((a,b)=>a.localeCompare(b,'zh'));
@@ -173,16 +193,16 @@ function draft(key){
 }
 function chrome(){
  document.documentElement.lang=t('zh-CN','en');
- $('.nav').innerHTML=`<a class="brand" href="#home"><svg width="52" height="52" viewBox="0 0 60 60" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.5"><g transform="rotate(30 30 30)"><circle cx="30" cy="30" r="28"/><ellipse cx="30" cy="30" rx="19" ry="28"/><ellipse cx="30" cy="30" rx="7" ry="28"/><path d="M2 30H58M6 16Q30 21 54 16M6 44Q30 39 54 44"/></g></svg>Human Atlas</a><nav><a href="#directory"><svg width="16" height="16" viewBox="0 0 20 20" stroke="currentColor" stroke-width="2" fill="none" aria-hidden="true"><circle cx="8" cy="8" r="6"/><path d="m12 12 6 6"/></svg> ${t('搜索榜单','Explore')}</a><a href="#method">${t('排名规则','Method')}</a><a href="#contribute">${t('提名','Contribute')}</a></nav><button id="language" type="button" aria-label="${t('Switch to English','切换到中文')}">${t('EN','中文')}</button>`;
+ $('.nav').innerHTML=`<a class="brand" href="#home"><svg width="52" height="52" viewBox="0 0 60 60" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.5"><g transform="rotate(30 30 30)"><circle cx="30" cy="30" r="28"/><ellipse cx="30" cy="30" rx="19" ry="28"/><ellipse cx="30" cy="30" rx="7" ry="28"/><path d="M2 30H58M6 16Q30 21 54 16M6 44Q30 39 54 44"/></g></svg>Human Atlas</a><nav><a href="#directory"><svg width="16" height="16" viewBox="0 0 20 20" stroke="currentColor" stroke-width="2" fill="none" aria-hidden="true"><circle cx="8" cy="8" r="6"/><path d="m12 12 6 6"/></svg> ${t('搜索人物与榜单','Search')}</a><a href="#method">${t('排名规则','Method')}</a><a href="#contribute">${t('提名','Contribute')}</a></nav><button id="language" type="button" aria-label="${t('Switch to English','切换到中文')}">${t('EN','中文')}</button>`;
  $('footer').innerHTML='<a href="#home">Human Atlas ↑</a><a href="#method">'+t('规则与来源','Method & sources')+'</a>'+link(base,'GitHub');
  $('#language').onclick=()=>{
  const values=$('#draft')?Object.fromEntries(new FormData($('#draft'))):null;
- const y=window.scrollY;
+ const y=window.scrollY,oldIndex=$('#directory')?.getBoundingClientRect().top;
  const opened=[...document.querySelectorAll('details')].map(x=>x.open);
  toggle();chrome();route(true);
  if(values)for(const [key,value] of Object.entries(values))$('#draft').elements[key].value=value;
  document.querySelectorAll('details').forEach((x,i)=>x.open=opened[i]);
- window.scrollTo(0,y);$('#language').focus({preventScroll:true});
+ if(y>0&&$('#directory')&&oldIndex<=0)window.scrollTo(0,$('#directory').offsetTop-oldIndex);else window.scrollTo(0,y);$('#language').focus({preventScroll:true});
  };
 }
 function route(preserve=false){
@@ -190,12 +210,13 @@ function route(preserve=false){
  const [screen,id]=location.hash.slice(1).split('/');
  let decoded='';try{decoded=decodeURIComponent(id??'')}catch{}
  document.title=t('人类名人堂','Human Atlas')+' · '+t('Human Atlas','People & achievements');
- if(!preserve&&(!screen||screen==='home'||screen==='directory')&&history.state?.atlasFilters)Object.assign(filters,history.state.atlasFilters);
+ if(!preserve&&screen==='field')Object.assign(filters,{q:'',group:groups.includes(decoded)?decoded:'',kind:'published',p:0});
+ if(!preserve&&(screen==='field'||!screen||screen==='home'||screen==='directory')&&history.state?.atlasFilters)Object.assign(filters,history.state.atlasFilters);
  if(screen==='board')board(decoded);else if(screen==='method')method();else if(screen==='contribute')draft(decoded);else home();
  if(preserve)return;
  const prev=history.state;
  if(prev?.anchor&&document.getElementById(prev.anchor)){window.scrollTo(0,prev.scroll);document.getElementById(prev.anchor).focus({preventScroll:true});return}
- if(screen==='directory'){$('#directory').scrollIntoView();$('#q').focus({preventScroll:true})}
+ if(screen==='directory'||screen==='field'){$('#directory').scrollIntoView();$('#q').focus({preventScroll:true})}
  else{window.scrollTo(0,0);if(screen)v.focus({preventScroll:true})}
 }
 if('scrollRestoration' in history)history.scrollRestoration='manual';

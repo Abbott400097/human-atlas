@@ -24,3 +24,7 @@ The updated tree passes 13 catalog/ranking regression tests. An independent revi
 ## Permanent hall follow-up
 
 Replaced the single-subject editorial cover with four equal architectural bays for piano, attosecond physics, speedcubing and cabinetmaking. The artwork is original illustrative geometry; the text links to the corresponding people, credited achievements and sources. The bays are not positions in an overall rank. The independent reviewer identified several people at first glance and followed the WCA exhibit to the exact final; checked keyboard return, language change on the same record, and two-column reflow at effective 305/375 CSS-pixel widths. A short light-on-dark load flash noticed in review is addressed by a matching loading color.
+
+## Dense domain register follow-up
+
+Replaced the warm illustration-led arcade with a charcoal and cool-steel register. The tested 1363 × 936 desktop view displays six focused sections and sixteen individual entries without scrolling. Eight populated groups link directly into filtered results; the full index still includes the separately marked proposed fields. Name, measured result or official credit, and direct source are separate links/fields. Verified Science & environment opens seven entries, language change keeps the record URL, and keyboard Back restores the active filter/card. At 305 and 375 effective CSS pixels, both languages had no horizontal overflow and the smallest group link was 44 pixels tall. Browser width emulation is not a physical-phone test. Data sources and scoring are unchanged.
