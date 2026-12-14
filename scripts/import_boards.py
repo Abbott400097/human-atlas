@@ -1,7 +1,7 @@
 """Fetch public metrics with stdlib; publish all or retain the previous snapshot.
 Usage: python import_boards.py [output.json]. No API keys or personal contact data.
 """
-import csv, datetime, gzip, html, io, json, re, sys, time, zipfile
+import csv, datetime, gzip, hashlib, html, io, json, re, sys, time, zipfile
 from collections import defaultdict
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
@@ -43,7 +43,9 @@ def racing():
         raise ValueError(tag)
     repo='https://github.com/f1db/f1db'
     url=repo+'/releases/tag/'+tag
-    with zipfile.ZipFile(io.BytesIO(fetch(repo+'/releases/download/'+tag+'/f1db-csv.zip'))) as z:
+    raw=repo+'/releases/download/'+tag+'/f1db-csv.zip'
+    blob=fetch(raw)
+    with zipfile.ZipFile(io.BytesIO(blob)) as z:
         drivers=list(records(z.read('f1db-drivers.csv')))
     if len(drivers)<700:
         raise ValueError('Incomplete driver data')
@@ -53,9 +55,12 @@ def racing():
         rows=[dict(id='f1:'+d['id'],name=d['name'],value=int(d['total'+key]),
                    link=f"{repo}/blob/{tag}/src/data/drivers/{d['id']}.yml")
               for d in drivers if int(d['total'+key] or 0)>0]
-        yield board('f1-'+key.lower(),'F1 · '+label,'体育与游戏',
+        b=board('f1-'+key.lower(),'F1 · '+label,'体育与游戏',
             f'按 F1DB {tag} 收录的车手生涯{label}（total{key}）重新排序。未校正年代、参赛场数或赛车差异。',
             'Formula 1 '+key,'F1DB · CC BY 4.0',url,label,'https://creativecommons.org/licenses/by/4.0/',rows)
+        b.update(version=tag,releasedAt=release.get('published_at'),rawSource=raw,sourceColumn='f1db-drivers.csv → total'+key,rawSha256=hashlib.sha256(blob).hexdigest())
+        for r in b['rows']: r['evidence']=raw
+        yield b
 
 def art():
     base='https://media.githubusercontent.com/media/MuseumofModernArt/collection/main/'

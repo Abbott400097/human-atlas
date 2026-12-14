@@ -1,0 +1,927 @@
+[
+  {
+    "id": "chopin-2025-stage3",
+    "name": "钢琴演奏 · 2025 肖邦国际钢琴比赛",
+    "nameEn": "Piano · 2025 Chopin Competition",
+    "alias": "Chopin Piano Semifinal Stage III",
+    "group": "艺术与传播",
+    "kind": "ranked",
+    "source": "Fryderyk Chopin Institute",
+    "url": "https://storage.nifc.pl/web_files/_plik/file_manager_pmp/files/883961_Chopin_Competition_2025_results.pdf#page=4",
+    "rawSource": "https://storage.nifc.pl/web_files/_plik/file_manager_pmp/files/883961_Chopin_Competition_2025_results.pdf#page=4",
+    "metric": "第三轮累计分",
+    "metricEn": "Stage III cumulative score",
+    "unit": "分",
+    "unitEn": "pts",
+    "direction": "desc",
+    "version": "NIFC-2025-stage3-published",
+    "scope": "2025 Chopin Competition · Stage III",
+    "window": "2025",
+    "asOf": "2025-10-29T00:00:00Z",
+    "edition": "ranking-detail-2026-12",
+    "desc": "20 位第三轮选手，按官方公布的第三轮累计分排序。同分按公开精度并列；这是比赛第三轮成绩，不是决赛奖次，也不是全球钢琴演奏者总排名。",
+    "descEn": "Twenty Stage III competitors, ordered by published cumulative scores. Scores equal at published precision share a rank. This is a single competition stage, not final prizes or a worldwide ranking of pianists.",
+    "attribution": "资料：弗里德里克·肖邦研究院，官方第三轮结果第 4 页；分数及晋级信息来自主办方，名次按公布分数计算。",
+    "attributionEn": "Source: Fryderyk Chopin Institute, official Stage III results, p. 4. Atlas computes these ranks from the published scores.",
+    "rows": [
+      {
+        "name": "Eric Lu",
+        "value": 23.09,
+        "advanced": true,
+        "link": "https://storage.nifc.pl/web_files/_plik/file_manager_pmp/files/883961_Chopin_Competition_2025_results.pdf#page=4",
+        "evidence": "https://storage.nifc.pl/web_files/_plik/file_manager_pmp/files/883961_Chopin_Competition_2025_results.pdf#page=4",
+        "detail": "第 4 页：前三轮分项为 21.82、23.03、23.29。这里取最终一列 Wynik 的累计分 23.09，不是第三轮单轮 23.29。",
+        "detailEn": "Page 4: individual stage scores were 21.82, 23.03, and 23.29. This table uses the cumulative Wynik column (23.09), not the third-stage score (23.29)."
+      },
+      {
+        "name": "Kevin Chen",
+        "value": 22.43,
+        "advanced": true,
+        "link": "https://storage.nifc.pl/web_files/_plik/file_manager_pmp/files/883961_Chopin_Competition_2025_results.pdf#page=4",
+        "evidence": "https://storage.nifc.pl/web_files/_plik/file_manager_pmp/files/883961_Chopin_Competition_2025_results.pdf#page=4"
+      },
+      {
+        "name": "Zitong Wang",
+        "value": 22.2,
+        "advanced": true,
+        "link": "https://storage.nifc.pl/web_files/_plik/file_manager_pmp/files/883961_Chopin_Competition_2025_results.pdf#page=4",
+        "evidence": "https://storage.nifc.pl/web_files/_plik/file_manager_pmp/files/883961_Chopin_Competition_2025_results.pdf#page=4"
+      },
+      {
+        "name": "Tianyou Li",
+        "value": 21.73,
+        "advanced": true,
+        "link": "https://storage.nifc.pl/web_files/_plik/file_manager_pmp/files/883961_Chopin_Competition_2025_results.pdf#page=4",
+        "evidence": "https://storage.nifc.pl/web_files/_plik/file_manager_pmp/files/883961_Chopin_Competition_2025_results.pdf#page=4"
+      },
+      {
+        "name": "Shiori Kuwahara",
+        "value": 21.41,
+        "advanced": true,
+        "link": "https://storage.nifc.pl/web_files/_plik/file_manager_pmp/files/883961_Chopin_Competition_2025_results.pdf#page=4",
+        "evidence": "https://storage.nifc.pl/web_files/_plik/file_manager_pmp/files/883961_Chopin_Competition_2025_results.pdf#page=4"
+      },
+      {
+        "name": "Tianyao Lyu",
+        "value": 21.36,
+        "advanced": true,
+        "link": "https://storage.nifc.pl/web_files/_plik/file_manager_pmp/files/883961_Chopin_Competition_2025_results.pdf#page=4",
+        "evidence": "https://storage.nifc.pl/web_files/_plik/file_manager_pmp/files/883961_Chopin_Competition_2025_results.pdf#page=4"
+      },
+      {
+        "name": "Miyu Shindo",
+        "value": 21.1,
+        "advanced": true,
+        "link": "https://storage.nifc.pl/web_files/_plik/file_manager_pmp/files/883961_Chopin_Competition_2025_results.pdf#page=4",
+        "evidence": "https://storage.nifc.pl/web_files/_plik/file_manager_pmp/files/883961_Chopin_Competition_2025_results.pdf#page=4"
+      },
+      {
+        "name": "William Yang",
+        "value": 20.98,
+        "advanced": true,
+        "link": "https://storage.nifc.pl/web_files/_plik/file_manager_pmp/files/883961_Chopin_Competition_2025_results.pdf#page=4",
+        "evidence": "https://storage.nifc.pl/web_files/_plik/file_manager_pmp/files/883961_Chopin_Competition_2025_results.pdf#page=4"
+      },
+      {
+        "name": "David Khrikuli",
+        "value": 20.86,
+        "advanced": true,
+        "link": "https://storage.nifc.pl/web_files/_plik/file_manager_pmp/files/883961_Chopin_Competition_2025_results.pdf#page=4",
+        "evidence": "https://storage.nifc.pl/web_files/_plik/file_manager_pmp/files/883961_Chopin_Competition_2025_results.pdf#page=4"
+      },
+      {
+        "name": "Vincent Ong",
+        "value": 20.84,
+        "advanced": true,
+        "link": "https://storage.nifc.pl/web_files/_plik/file_manager_pmp/files/883961_Chopin_Competition_2025_results.pdf#page=4",
+        "evidence": "https://storage.nifc.pl/web_files/_plik/file_manager_pmp/files/883961_Chopin_Competition_2025_results.pdf#page=4"
+      },
+      {
+        "name": "Piotr Alexewicz",
+        "value": 20.84,
+        "advanced": true,
+        "link": "https://storage.nifc.pl/web_files/_plik/file_manager_pmp/files/883961_Chopin_Competition_2025_results.pdf#page=4",
+        "evidence": "https://storage.nifc.pl/web_files/_plik/file_manager_pmp/files/883961_Chopin_Competition_2025_results.pdf#page=4"
+      },
+      {
+        "name": "Hyo Lee",
+        "value": 20.82,
+        "advanced": false,
+        "link": "https://storage.nifc.pl/web_files/_plik/file_manager_pmp/files/883961_Chopin_Competition_2025_results.pdf#page=4",
+        "evidence": "https://storage.nifc.pl/web_files/_plik/file_manager_pmp/files/883961_Chopin_Competition_2025_results.pdf#page=4"
+      },
+      {
+        "name": "Tomoharu Ushida",
+        "value": 20.7,
+        "advanced": false,
+        "link": "https://storage.nifc.pl/web_files/_plik/file_manager_pmp/files/883961_Chopin_Competition_2025_results.pdf#page=4",
+        "evidence": "https://storage.nifc.pl/web_files/_plik/file_manager_pmp/files/883961_Chopin_Competition_2025_results.pdf#page=4"
+      },
+      {
+        "name": "Hyuk Lee",
+        "value": 20.29,
+        "advanced": false,
+        "link": "https://storage.nifc.pl/web_files/_plik/file_manager_pmp/files/883961_Chopin_Competition_2025_results.pdf#page=4",
+        "evidence": "https://storage.nifc.pl/web_files/_plik/file_manager_pmp/files/883961_Chopin_Competition_2025_results.pdf#page=4"
+      },
+      {
+        "name": "Yang (Jack) Gao",
+        "value": 20.2,
+        "advanced": false,
+        "link": "https://storage.nifc.pl/web_files/_plik/file_manager_pmp/files/883961_Chopin_Competition_2025_results.pdf#page=4",
+        "evidence": "https://storage.nifc.pl/web_files/_plik/file_manager_pmp/files/883961_Chopin_Competition_2025_results.pdf#page=4"
+      },
+      {
+        "name": "Yifan Wu",
+        "value": 20.07,
+        "advanced": false,
+        "link": "https://storage.nifc.pl/web_files/_plik/file_manager_pmp/files/883961_Chopin_Competition_2025_results.pdf#page=4",
+        "evidence": "https://storage.nifc.pl/web_files/_plik/file_manager_pmp/files/883961_Chopin_Competition_2025_results.pdf#page=4"
+      },
+      {
+        "name": "Xiaoxuan Li",
+        "value": 20.04,
+        "advanced": false,
+        "link": "https://storage.nifc.pl/web_files/_plik/file_manager_pmp/files/883961_Chopin_Competition_2025_results.pdf#page=4",
+        "evidence": "https://storage.nifc.pl/web_files/_plik/file_manager_pmp/files/883961_Chopin_Competition_2025_results.pdf#page=4"
+      },
+      {
+        "name": "Eric Guo",
+        "value": 20.02,
+        "advanced": false,
+        "link": "https://storage.nifc.pl/web_files/_plik/file_manager_pmp/files/883961_Chopin_Competition_2025_results.pdf#page=4",
+        "evidence": "https://storage.nifc.pl/web_files/_plik/file_manager_pmp/files/883961_Chopin_Competition_2025_results.pdf#page=4"
+      },
+      {
+        "name": "Yehuda Prokopowicz",
+        "value": 19.79,
+        "advanced": false,
+        "link": "https://storage.nifc.pl/web_files/_plik/file_manager_pmp/files/883961_Chopin_Competition_2025_results.pdf#page=4",
+        "evidence": "https://storage.nifc.pl/web_files/_plik/file_manager_pmp/files/883961_Chopin_Competition_2025_results.pdf#page=4"
+      },
+      {
+        "name": "Piotr Pawlak",
+        "value": 19.73,
+        "advanced": false,
+        "link": "https://storage.nifc.pl/web_files/_plik/file_manager_pmp/files/883961_Chopin_Competition_2025_results.pdf#page=4",
+        "evidence": "https://storage.nifc.pl/web_files/_plik/file_manager_pmp/files/883961_Chopin_Competition_2025_results.pdf#page=4"
+      }
+    ],
+    "sourceColumn": "第 4 页 → Wynik（累计结果）",
+    "sourceColumnEn": "Page 4 → Wynik (cumulative result)",
+    "rawSha256": "33b193e73943953f19f4b5c37a0fd9749ef2a52748ec085150b7d1a2cd70bcb5"
+  },
+  {
+    "id": "worldskills-lyon-2024-cabinetmaking-score",
+    "name": "家具木工 · 里昂 2024",
+    "nameEn": "Cabinetmaking · Lyon 2024",
+    "alias": "WorldSkills Cabinetmaking Lyon 2024",
+    "group": "建筑与手工艺",
+    "kind": "ranked",
+    "source": "WorldSkills International",
+    "url": "https://api.worldskills.org/resources/download/26473/28667/29717?l=en#page=131",
+    "rawSource": "https://api.worldskills.org/resources/download/26473/28667/29717?l=en#page=131",
+    "metric": "赛事分数",
+    "metricEn": "Competition score",
+    "unit": "分",
+    "unitEn": "pts",
+    "direction": "desc",
+    "version": "WorldSkills-Lyon-2024-24",
+    "asOf": "2024-09-15T00:00:00Z",
+    "scope": "WorldSkills Lyon 2024 · skill 24",
+    "window": "2024",
+    "edition": "ranking-detail-2026-12",
+    "desc": "按里昂世界技能大赛家具木工项目公布分数排列 22 位选手。相同公布分数并列；排行不是官方奖牌次序，也不是全球行业排名。",
+    "descEn": "Twenty-two cabinetmaking competitors at WorldSkills Lyon 2024, sorted by published score. Equal listed scores share a rank. Score ranks are not medal positions or a worldwide trade ranking.",
+    "attribution": "资料：WorldSkills International，里昂 2024 官方成绩集，第 131 页，项目 24。",
+    "attributionEn": "Source: WorldSkills International, official Lyon 2024 results, p. 131, skill 24.",
+    "rows": [
+      {
+        "name": "Yun-Rong Tsai",
+        "value": 750,
+        "evidence": "https://api.worldskills.org/resources/download/26473/28667/29717?l=en#page=131",
+        "link": "https://api.worldskills.org/resources/download/26473/28667/29717?l=en#page=131"
+      },
+      {
+        "name": "Paul Dejeux",
+        "value": 742,
+        "evidence": "https://api.worldskills.org/resources/download/26473/28667/29717?l=en#page=131",
+        "link": "https://api.worldskills.org/resources/download/26473/28667/29717?l=en#page=131"
+      },
+      {
+        "name": "Jing Jia",
+        "value": 741,
+        "evidence": "https://api.worldskills.org/resources/download/26473/28667/29717?l=en#page=131",
+        "link": "https://api.worldskills.org/resources/download/26473/28667/29717?l=en#page=131"
+      },
+      {
+        "name": "Elmar Wyrsch",
+        "value": 740,
+        "evidence": "https://api.worldskills.org/resources/download/26473/28667/29717?l=en#page=131",
+        "link": "https://api.worldskills.org/resources/download/26473/28667/29717?l=en#page=131"
+      },
+      {
+        "name": "Elias Kleespies",
+        "value": 730,
+        "evidence": "https://api.worldskills.org/resources/download/26473/28667/29717?l=en#page=131",
+        "link": "https://api.worldskills.org/resources/download/26473/28667/29717?l=en#page=131"
+      },
+      {
+        "name": "Isaac Bingham",
+        "value": 728,
+        "evidence": "https://api.worldskills.org/resources/download/26473/28667/29717?l=en#page=131",
+        "link": "https://api.worldskills.org/resources/download/26473/28667/29717?l=en#page=131"
+      },
+      {
+        "name": "Lukas Aschbacher",
+        "value": 723,
+        "evidence": "https://api.worldskills.org/resources/download/26473/28667/29717?l=en#page=131",
+        "link": "https://api.worldskills.org/resources/download/26473/28667/29717?l=en#page=131"
+      },
+      {
+        "name": "Daniel Löwing",
+        "value": 718,
+        "evidence": "https://api.worldskills.org/resources/download/26473/28667/29717?l=en#page=131",
+        "link": "https://api.worldskills.org/resources/download/26473/28667/29717?l=en#page=131"
+      },
+      {
+        "name": "Lewis Italiano",
+        "value": 710,
+        "evidence": "https://api.worldskills.org/resources/download/26473/28667/29717?l=en#page=131",
+        "link": "https://api.worldskills.org/resources/download/26473/28667/29717?l=en#page=131"
+      },
+      {
+        "name": "Jort Rommel",
+        "value": 703,
+        "evidence": "https://api.worldskills.org/resources/download/26473/28667/29717?l=en#page=131",
+        "link": "https://api.worldskills.org/resources/download/26473/28667/29717?l=en#page=131"
+      },
+      {
+        "name": "Rajesh Sharma",
+        "value": 701,
+        "evidence": "https://api.worldskills.org/resources/download/26473/28667/29717?l=en#page=131",
+        "link": "https://api.worldskills.org/resources/download/26473/28667/29717?l=en#page=131"
+      },
+      {
+        "name": "Benjamin Lavoie",
+        "value": 699,
+        "evidence": "https://api.worldskills.org/resources/download/26473/28667/29717?l=en#page=131",
+        "link": "https://api.worldskills.org/resources/download/26473/28667/29717?l=en#page=131"
+      },
+      {
+        "name": "Florian Dörfler",
+        "value": 697,
+        "evidence": "https://api.worldskills.org/resources/download/26473/28667/29717?l=en#page=131",
+        "link": "https://api.worldskills.org/resources/download/26473/28667/29717?l=en#page=131"
+      },
+      {
+        "name": "Soohyuk Park",
+        "value": 694,
+        "evidence": "https://api.worldskills.org/resources/download/26473/28667/29717?l=en#page=131",
+        "link": "https://api.worldskills.org/resources/download/26473/28667/29717?l=en#page=131"
+      },
+      {
+        "name": "Davi Oliveira Silva",
+        "value": 693,
+        "evidence": "https://api.worldskills.org/resources/download/26473/28667/29717?l=en#page=131",
+        "link": "https://api.worldskills.org/resources/download/26473/28667/29717?l=en#page=131"
+      },
+      {
+        "name": "Keith Roberts",
+        "value": 693,
+        "evidence": "https://api.worldskills.org/resources/download/26473/28667/29717?l=en#page=131",
+        "link": "https://api.worldskills.org/resources/download/26473/28667/29717?l=en#page=131"
+      },
+      {
+        "name": "Martin Mihálicz",
+        "value": 692,
+        "evidence": "https://api.worldskills.org/resources/download/26473/28667/29717?l=en#page=131",
+        "link": "https://api.worldskills.org/resources/download/26473/28667/29717?l=en#page=131"
+      },
+      {
+        "name": "Reiji Watanabe",
+        "value": 689,
+        "evidence": "https://api.worldskills.org/resources/download/26473/28667/29717?l=en#page=131",
+        "link": "https://api.worldskills.org/resources/download/26473/28667/29717?l=en#page=131"
+      },
+      {
+        "name": "Alfonso Calero Salado",
+        "value": 664,
+        "evidence": "https://api.worldskills.org/resources/download/26473/28667/29717?l=en#page=131",
+        "link": "https://api.worldskills.org/resources/download/26473/28667/29717?l=en#page=131"
+      },
+      {
+        "name": "Seppe Couwenbergh",
+        "value": 661,
+        "evidence": "https://api.worldskills.org/resources/download/26473/28667/29717?l=en#page=131",
+        "link": "https://api.worldskills.org/resources/download/26473/28667/29717?l=en#page=131"
+      },
+      {
+        "name": "Biruk Mekonnen",
+        "value": 648,
+        "evidence": "https://api.worldskills.org/resources/download/26473/28667/29717?l=en#page=131",
+        "link": "https://api.worldskills.org/resources/download/26473/28667/29717?l=en#page=131"
+      },
+      {
+        "name": "Mairon Herrera Cuadra",
+        "value": 636,
+        "evidence": "https://api.worldskills.org/resources/download/26473/28667/29717?l=en#page=131",
+        "link": "https://api.worldskills.org/resources/download/26473/28667/29717?l=en#page=131"
+      }
+    ]
+  },
+  {
+    "id": "imo-2026-individual",
+    "name": "数学竞赛 · 2026 国际数学奥林匹克",
+    "nameEn": "Mathematics competition · IMO 2026",
+    "source": "International Mathematical Olympiad",
+    "url": "https://www.imo-official.org/results/individual/year/2026/",
+    "desc": "上海第 67 届 IMO 个人总分，展示前 30 名及所有同分。参赛者不限于此，也不代表数学研究者排名。",
+    "descEn": "Individual overall results from the 67th IMO in Shanghai, through the top 30 ranks including ties. Not a ranking of mathematical research.",
+    "alias": "Mathematics competition · IMO 2026",
+    "group": "科学与环境",
+    "kind": "ranked",
+    "direction": "desc",
+    "metric": "竞赛总分",
+    "metricEn": "Total score",
+    "unit": "分",
+    "unitEn": "pts",
+    "version": "official-2026-results",
+    "scope": "Mathematics competition · IMO 2026",
+    "window": "2026",
+    "rawSource": "https://www.imo-official.org/results/individual/year/2026/",
+    "attribution": "数据：International Mathematical Olympiad公布的个人成绩。",
+    "attributionEn": "Individual results published by International Mathematical Olympiad.",
+    "rows": [
+      {
+        "name": "Leyan Deng",
+        "value": 42,
+        "officialRank": 1,
+        "evidence": "https://www.imo-official.org/results/individual/year/2026/",
+        "link": "https://www.imo-official.org/results/individual/year/2026/"
+      },
+      {
+        "name": "Che Liu",
+        "value": 42,
+        "officialRank": 1,
+        "evidence": "https://www.imo-official.org/results/individual/year/2026/",
+        "link": "https://www.imo-official.org/results/individual/year/2026/"
+      },
+      {
+        "name": "Bolun Zhang",
+        "value": 42,
+        "officialRank": 1,
+        "evidence": "https://www.imo-official.org/results/individual/year/2026/",
+        "link": "https://www.imo-official.org/results/individual/year/2026/"
+      },
+      {
+        "name": "Hyeonjun Lee",
+        "value": 42,
+        "officialRank": 1,
+        "evidence": "https://www.imo-official.org/results/individual/year/2026/",
+        "link": "https://www.imo-official.org/results/individual/year/2026/"
+      },
+      {
+        "name": "Alex Chui",
+        "value": 42,
+        "officialRank": 1,
+        "evidence": "https://www.imo-official.org/results/individual/year/2026/",
+        "link": "https://www.imo-official.org/results/individual/year/2026/"
+      },
+      {
+        "name": "Liam Reddy",
+        "value": 42,
+        "officialRank": 1,
+        "evidence": "https://www.imo-official.org/results/individual/year/2026/",
+        "link": "https://www.imo-official.org/results/individual/year/2026/"
+      },
+      {
+        "name": "Alexander Wang",
+        "value": 42,
+        "officialRank": 1,
+        "evidence": "https://www.imo-official.org/results/individual/year/2026/",
+        "link": "https://www.imo-official.org/results/individual/year/2026/"
+      },
+      {
+        "name": "Arina Prokudina",
+        "value": 41,
+        "officialRank": 8,
+        "evidence": "https://www.imo-official.org/results/individual/year/2026/",
+        "link": "https://www.imo-official.org/results/individual/year/2026/"
+      },
+      {
+        "name": "Andrey Shishko",
+        "value": 39,
+        "officialRank": 9,
+        "evidence": "https://www.imo-official.org/results/individual/year/2026/",
+        "link": "https://www.imo-official.org/results/individual/year/2026/"
+      },
+      {
+        "name": "Boyang Brian Xiao",
+        "value": 39,
+        "officialRank": 9,
+        "evidence": "https://www.imo-official.org/results/individual/year/2026/",
+        "link": "https://www.imo-official.org/results/individual/year/2026/"
+      },
+      {
+        "name": "Ruilin Wang",
+        "value": 39,
+        "officialRank": 9,
+        "evidence": "https://www.imo-official.org/results/individual/year/2026/",
+        "link": "https://www.imo-official.org/results/individual/year/2026/"
+      },
+      {
+        "name": "Zhenqian Peng",
+        "value": 38,
+        "officialRank": 12,
+        "evidence": "https://www.imo-official.org/results/individual/year/2026/",
+        "link": "https://www.imo-official.org/results/individual/year/2026/"
+      },
+      {
+        "name": "Royce Yao",
+        "value": 37,
+        "officialRank": 13,
+        "evidence": "https://www.imo-official.org/results/individual/year/2026/",
+        "link": "https://www.imo-official.org/results/individual/year/2026/"
+      },
+      {
+        "name": "Yuxuan Peng",
+        "value": 36,
+        "officialRank": 14,
+        "evidence": "https://www.imo-official.org/results/individual/year/2026/",
+        "link": "https://www.imo-official.org/results/individual/year/2026/"
+      },
+      {
+        "name": "Shinjiro Hamakawa",
+        "value": 36,
+        "officialRank": 14,
+        "evidence": "https://www.imo-official.org/results/individual/year/2026/",
+        "link": "https://www.imo-official.org/results/individual/year/2026/"
+      },
+      {
+        "name": "Dinh Tung Nguyen",
+        "value": 36,
+        "officialRank": 14,
+        "evidence": "https://www.imo-official.org/results/individual/year/2026/",
+        "link": "https://www.imo-official.org/results/individual/year/2026/"
+      },
+      {
+        "name": "Ábel Szakács",
+        "value": 35,
+        "officialRank": 17,
+        "evidence": "https://www.imo-official.org/results/individual/year/2026/",
+        "link": "https://www.imo-official.org/results/individual/year/2026/"
+      },
+      {
+        "name": "Abel George Mathew",
+        "value": 35,
+        "officialRank": 17,
+        "evidence": "https://www.imo-official.org/results/individual/year/2026/",
+        "link": "https://www.imo-official.org/results/individual/year/2026/"
+      },
+      {
+        "name": "Yihan Yang",
+        "value": 35,
+        "officialRank": 17,
+        "evidence": "https://www.imo-official.org/results/individual/year/2026/",
+        "link": "https://www.imo-official.org/results/individual/year/2026/"
+      },
+      {
+        "name": "Marcel Stologan",
+        "value": 34,
+        "officialRank": 20,
+        "evidence": "https://www.imo-official.org/results/individual/year/2026/",
+        "link": "https://www.imo-official.org/results/individual/year/2026/"
+      },
+      {
+        "name": "Ju Hyon Hwang",
+        "value": 34,
+        "officialRank": 20,
+        "evidence": "https://www.imo-official.org/results/individual/year/2026/",
+        "link": "https://www.imo-official.org/results/individual/year/2026/"
+      },
+      {
+        "name": "Matej Bachniček",
+        "value": 34,
+        "officialRank": 20,
+        "evidence": "https://www.imo-official.org/results/individual/year/2026/",
+        "link": "https://www.imo-official.org/results/individual/year/2026/"
+      },
+      {
+        "name": "Vuk Janković",
+        "value": 33,
+        "officialRank": 23,
+        "evidence": "https://www.imo-official.org/results/individual/year/2026/",
+        "link": "https://www.imo-official.org/results/individual/year/2026/"
+      },
+      {
+        "name": "Yotam Budnik",
+        "value": 33,
+        "officialRank": 23,
+        "evidence": "https://www.imo-official.org/results/individual/year/2026/",
+        "link": "https://www.imo-official.org/results/individual/year/2026/"
+      },
+      {
+        "name": "Shogo Ando",
+        "value": 33,
+        "officialRank": 23,
+        "evidence": "https://www.imo-official.org/results/individual/year/2026/",
+        "link": "https://www.imo-official.org/results/individual/year/2026/"
+      },
+      {
+        "name": "Damjan Davkov",
+        "value": 33,
+        "officialRank": 23,
+        "evidence": "https://www.imo-official.org/results/individual/year/2026/",
+        "link": "https://www.imo-official.org/results/individual/year/2026/"
+      },
+      {
+        "name": "David Vlad Marghidan",
+        "value": 33,
+        "officialRank": 23,
+        "evidence": "https://www.imo-official.org/results/individual/year/2026/",
+        "link": "https://www.imo-official.org/results/individual/year/2026/"
+      },
+      {
+        "name": "Chen Yang",
+        "value": 32,
+        "officialRank": 28,
+        "evidence": "https://www.imo-official.org/results/individual/year/2026/",
+        "link": "https://www.imo-official.org/results/individual/year/2026/"
+      },
+      {
+        "name": "Sandro Zhgenti",
+        "value": 32,
+        "officialRank": 28,
+        "evidence": "https://www.imo-official.org/results/individual/year/2026/",
+        "link": "https://www.imo-official.org/results/individual/year/2026/"
+      },
+      {
+        "name": "Roman Kravchenko",
+        "value": 31,
+        "officialRank": 30,
+        "evidence": "https://www.imo-official.org/results/individual/year/2026/",
+        "link": "https://www.imo-official.org/results/individual/year/2026/"
+      },
+      {
+        "name": "Yi Wang",
+        "value": 31,
+        "officialRank": 30,
+        "evidence": "https://www.imo-official.org/results/individual/year/2026/",
+        "link": "https://www.imo-official.org/results/individual/year/2026/"
+      },
+      {
+        "name": "Napon Apintanaphong",
+        "value": 31,
+        "officialRank": 30,
+        "evidence": "https://www.imo-official.org/results/individual/year/2026/",
+        "link": "https://www.imo-official.org/results/individual/year/2026/"
+      },
+      {
+        "name": "Ting-Cheng Hsu",
+        "value": 31,
+        "officialRank": 30,
+        "evidence": "https://www.imo-official.org/results/individual/year/2026/",
+        "link": "https://www.imo-official.org/results/individual/year/2026/"
+      }
+    ],
+    "sourceColumn": "个人成绩 → Rank / Points",
+    "sourceColumnEn": "Individual results → Rank / Points",
+    "sourceContext": "上海 · 2026-07-10 至 2026-07-21 · 666 人参赛",
+    "sourceContextEn": "Shanghai · 10–21 Jul 2026 · 666 contestants"
+  },
+  {
+    "id": "icho-2026-individual",
+    "name": "化学竞赛 · 2026 国际化学奥林匹克",
+    "nameEn": "Chemistry competition · IChO 2026",
+    "source": "IChO 2026 Uzbekistan",
+    "url": "https://icho2026.uz/results/rankings.pdf#page=1",
+    "desc": "塔什干第 58 届 IChO，实验和理论合计总分榜前 30 名。分数使用主办方公布的总分，不重新四舍五入；不是对化学家的排名。",
+    "descEn": "Top 30 at the 58th IChO in Tashkent, using the organizer’s published theory-plus-experiment total, not a ranking of chemists.",
+    "alias": "Chemistry competition · IChO 2026",
+    "group": "科学与环境",
+    "kind": "ranked",
+    "direction": "desc",
+    "metric": "竞赛总分",
+    "metricEn": "Total score",
+    "unit": "分",
+    "unitEn": "pts",
+    "version": "official-2026-results",
+    "scope": "Chemistry competition · IChO 2026",
+    "window": "2026",
+    "rawSource": "https://icho2026.uz/results/rankings.pdf#page=1",
+    "attribution": "数据：IChO 2026 Uzbekistan公布的个人成绩。",
+    "attributionEn": "Individual results published by IChO 2026 Uzbekistan.",
+    "rows": [
+      {
+        "id": "IDB-1",
+        "name": "Arsenii Gasanenko",
+        "value": 90.85,
+        "officialRank": 1,
+        "evidence": "https://icho2026.uz/results/rankings.pdf#page=1",
+        "link": "https://icho2026.uz/results/rankings.pdf#page=1"
+      },
+      {
+        "id": "CHN-4",
+        "name": "BOCHENG WU",
+        "value": 87.63,
+        "officialRank": 2,
+        "evidence": "https://icho2026.uz/results/rankings.pdf#page=1",
+        "link": "https://icho2026.uz/results/rankings.pdf#page=1",
+        "detail": "官方总分 87.63；分项 34.76 与 52.86 已分别舍入，不能用两项显示值重算。",
+        "detailEn": "Official total: 87.63. The displayed components (34.76 and 52.86) were rounded separately; do not recalculate the total from them."
+      },
+      {
+        "id": "CHN-3",
+        "name": "LUOZHENGHAO WANG",
+        "value": 87.61,
+        "officialRank": 3,
+        "evidence": "https://icho2026.uz/results/rankings.pdf#page=1",
+        "link": "https://icho2026.uz/results/rankings.pdf#page=1"
+      },
+      {
+        "id": "CHN-1",
+        "name": "ZHENGRUIZHE CHEN",
+        "value": 87.39,
+        "officialRank": 4,
+        "evidence": "https://icho2026.uz/results/rankings.pdf#page=1",
+        "link": "https://icho2026.uz/results/rankings.pdf#page=1"
+      },
+      {
+        "id": "CHN-2",
+        "name": "QINRUN HAN",
+        "value": 86.43,
+        "officialRank": 5,
+        "evidence": "https://icho2026.uz/results/rankings.pdf#page=1",
+        "link": "https://icho2026.uz/results/rankings.pdf#page=1"
+      },
+      {
+        "id": "USA-2",
+        "name": "Liran Zhu",
+        "value": 85.88,
+        "officialRank": 6,
+        "evidence": "https://icho2026.uz/results/rankings.pdf#page=1",
+        "link": "https://icho2026.uz/results/rankings.pdf#page=1"
+      },
+      {
+        "id": "IDB-4",
+        "name": "Igor Ustinov",
+        "value": 83.05,
+        "officialRank": 7,
+        "evidence": "https://icho2026.uz/results/rankings.pdf#page=1",
+        "link": "https://icho2026.uz/results/rankings.pdf#page=1"
+      },
+      {
+        "id": "ISR-1",
+        "name": "Itamar Ben Shmuel",
+        "value": 81.19,
+        "officialRank": 8,
+        "evidence": "https://icho2026.uz/results/rankings.pdf#page=1",
+        "link": "https://icho2026.uz/results/rankings.pdf#page=1"
+      },
+      {
+        "id": "TWN-4",
+        "name": "Yi-Chen Fang",
+        "value": 80.76,
+        "officialRank": 9,
+        "evidence": "https://icho2026.uz/results/rankings.pdf#page=1",
+        "link": "https://icho2026.uz/results/rankings.pdf#page=1"
+      },
+      {
+        "id": "VNM-4",
+        "name": "Nguyen Manh Tuan",
+        "value": 80.69,
+        "officialRank": 10,
+        "evidence": "https://icho2026.uz/results/rankings.pdf#page=1",
+        "link": "https://icho2026.uz/results/rankings.pdf#page=1"
+      },
+      {
+        "id": "VNM-1",
+        "name": "Nguyen The Minh",
+        "value": 79.22,
+        "officialRank": 11,
+        "evidence": "https://icho2026.uz/results/rankings.pdf#page=1",
+        "link": "https://icho2026.uz/results/rankings.pdf#page=1"
+      },
+      {
+        "id": "HUN-2",
+        "name": "János Elek",
+        "value": 79.03,
+        "officialRank": 12,
+        "evidence": "https://icho2026.uz/results/rankings.pdf#page=1",
+        "link": "https://icho2026.uz/results/rankings.pdf#page=1"
+      },
+      {
+        "id": "CAN-1",
+        "name": "Allen Run Qi Ding",
+        "value": 78.18,
+        "officialRank": 13,
+        "evidence": "https://icho2026.uz/results/rankings.pdf#page=1",
+        "link": "https://icho2026.uz/results/rankings.pdf#page=1"
+      },
+      {
+        "id": "VNM-2",
+        "name": "Tran Hoang Nam",
+        "value": 78.13,
+        "officialRank": 14,
+        "evidence": "https://icho2026.uz/results/rankings.pdf#page=1",
+        "link": "https://icho2026.uz/results/rankings.pdf#page=1"
+      },
+      {
+        "id": "IDB-3",
+        "name": "Pavel Sheptunov",
+        "value": 77.7,
+        "officialRank": 15,
+        "evidence": "https://icho2026.uz/results/rankings.pdf#page=1",
+        "link": "https://icho2026.uz/results/rankings.pdf#page=1"
+      },
+      {
+        "id": "KOR-2",
+        "name": "Sang Yeon Kim",
+        "value": 77.12,
+        "officialRank": 16,
+        "evidence": "https://icho2026.uz/results/rankings.pdf#page=1",
+        "link": "https://icho2026.uz/results/rankings.pdf#page=1"
+      },
+      {
+        "id": "IDB-2",
+        "name": "Iaroslav Kosolapov",
+        "value": 76.63,
+        "officialRank": 17,
+        "evidence": "https://icho2026.uz/results/rankings.pdf#page=1",
+        "link": "https://icho2026.uz/results/rankings.pdf#page=1"
+      },
+      {
+        "id": "SGP-2",
+        "name": "Hao Ching Dylan Chin",
+        "value": 76.55,
+        "officialRank": 18,
+        "evidence": "https://icho2026.uz/results/rankings.pdf#page=1",
+        "link": "https://icho2026.uz/results/rankings.pdf#page=1"
+      },
+      {
+        "id": "SGP-4",
+        "name": "Aloysius Yong",
+        "value": 76.25,
+        "officialRank": 19,
+        "evidence": "https://icho2026.uz/results/rankings.pdf#page=1",
+        "link": "https://icho2026.uz/results/rankings.pdf#page=1"
+      },
+      {
+        "id": "VNM-3",
+        "name": "Dinh Xuan Phuc",
+        "value": 76.22,
+        "officialRank": 20,
+        "evidence": "https://icho2026.uz/results/rankings.pdf#page=1",
+        "link": "https://icho2026.uz/results/rankings.pdf#page=1"
+      },
+      {
+        "id": "USA-4",
+        "name": "Alex Dong",
+        "value": 76.19,
+        "officialRank": 21,
+        "evidence": "https://icho2026.uz/results/rankings.pdf#page=1",
+        "link": "https://icho2026.uz/results/rankings.pdf#page=1"
+      },
+      {
+        "id": "SGP-1",
+        "name": "Kai Ren Kieran Chai",
+        "value": 76.02,
+        "officialRank": 22,
+        "evidence": "https://icho2026.uz/results/rankings.pdf#page=1",
+        "link": "https://icho2026.uz/results/rankings.pdf#page=1"
+      },
+      {
+        "id": "BGR-2",
+        "name": "Damyan Ivanov",
+        "value": 75.45,
+        "officialRank": 23,
+        "evidence": "https://icho2026.uz/results/rankings.pdf#page=1",
+        "link": "https://icho2026.uz/results/rankings.pdf#page=1"
+      },
+      {
+        "id": "USA-1",
+        "name": "Ethan Cho",
+        "value": 75.31,
+        "officialRank": 24,
+        "evidence": "https://icho2026.uz/results/rankings.pdf#page=1",
+        "link": "https://icho2026.uz/results/rankings.pdf#page=1"
+      },
+      {
+        "id": "TWN-1",
+        "name": "Chen-Jui Chang",
+        "value": 73.85,
+        "officialRank": 25,
+        "evidence": "https://icho2026.uz/results/rankings.pdf#page=1",
+        "link": "https://icho2026.uz/results/rankings.pdf#page=1"
+      },
+      {
+        "id": "IND-1",
+        "name": "Kabeer Chhillar",
+        "value": 73.19,
+        "officialRank": 26,
+        "evidence": "https://icho2026.uz/results/rankings.pdf#page=1",
+        "link": "https://icho2026.uz/results/rankings.pdf#page=1"
+      },
+      {
+        "id": "UZB-4",
+        "name": "Rayhona Tuymuradova",
+        "value": 73.02,
+        "officialRank": 27,
+        "evidence": "https://icho2026.uz/results/rankings.pdf#page=1",
+        "link": "https://icho2026.uz/results/rankings.pdf#page=1"
+      },
+      {
+        "id": "DEU-2",
+        "name": "Magnus Lennart Güldenpfennig",
+        "value": 72.22,
+        "officialRank": 28,
+        "evidence": "https://icho2026.uz/results/rankings.pdf#page=1",
+        "link": "https://icho2026.uz/results/rankings.pdf#page=1"
+      },
+      {
+        "id": "ISR-2",
+        "name": "Yogev Cohen",
+        "value": 72.05,
+        "officialRank": 29,
+        "evidence": "https://icho2026.uz/results/rankings.pdf#page=1",
+        "link": "https://icho2026.uz/results/rankings.pdf#page=1"
+      },
+      {
+        "id": "KAZ-4",
+        "name": "Aizere Zhengiskhanova",
+        "value": 71.35,
+        "officialRank": 30,
+        "evidence": "https://icho2026.uz/results/rankings.pdf#page=1",
+        "link": "https://icho2026.uz/results/rankings.pdf#page=1"
+      }
+    ],
+    "sourceColumn": "第 1 页 → Rank / Student Code / Total",
+    "sourceColumnEn": "Page 1 → Rank / Student Code / Total",
+    "rawSha256": "a74bf9eda94df4d03dfffd863dd36ce1428be4de48c8c86ed52e11ad0e76247c"
+  },
+  {
+    "id": "ieee-2025-electromagnetics",
+    "name": "电磁学 · 2025 IEEE 获奖档案",
+    "nameEn": "Electromagnetics · 2025 IEEE awards",
+    "alias": "Electromagnetic waves antenna computational electromagnetics IEEE",
+    "group": "科学与环境",
+    "kind": "record",
+    "source": "IEEE Antennas and Propagation Society",
+    "url": "https://mail.ieeeaps.org/images/aps-pdf/ap25_awards_program.pdf#page=2",
+    "rawSource": "https://mail.ieeeaps.org/images/aps-pdf/ap25_awards_program.pdf#page=2",
+    "metric": "奖项",
+    "metricEn": "Award",
+    "desc": "IEEE 2025 年电磁学及相关奖项选录。不同奖项适用范围不同，仅记录获奖，不作统一排名。",
+    "descEn": "Selected 2025 IEEE awards in electromagnetics and adjacent areas. The awards have different scopes and are listed without a single ranking.",
+    "attribution": "来源：IEEE 天线与传播学会 2025 年颁奖典礼手册，第 2 页。",
+    "attributionEn": "IEEE Antennas and Propagation Society, 2025 awards program, p. 2.",
+    "rows": [
+      {
+        "name": "George V. Eleftheriades",
+        "value": "IEEE 电磁学奖",
+        "valueEn": "IEEE Electromagnetics Award",
+        "detail": "电磁超表面及其在天线与成像中的应用",
+        "detailEn": "Electromagnetic metasurfaces for antennas and imaging",
+        "link": "https://mail.ieeeaps.org/images/aps-pdf/ap25_awards_program.pdf#page=2",
+        "evidence": "https://mail.ieeeaps.org/images/aps-pdf/ap25_awards_program.pdf#page=2"
+      },
+      {
+        "name": "Roberto Graglia",
+        "value": "IEEE AP-S 杰出成就奖",
+        "valueEn": "AP-S Distinguished Achievement Award",
+        "detail": "计算电磁学的高阶求解方法",
+        "detailEn": "Higher-order numerical methods in computational electromagnetics",
+        "link": "https://mail.ieeeaps.org/images/aps-pdf/ap25_awards_program.pdf#page=2",
+        "evidence": "https://mail.ieeeaps.org/images/aps-pdf/ap25_awards_program.pdf#page=2"
+      },
+      {
+        "name": "Nader Behdad",
+        "value": "John Kraus 天线奖",
+        "valueEn": "John Kraus Antenna Award",
+        "detail": "电小天线和低复杂度相控阵",
+        "detailEn": "Electrically small antennas and less complex phased arrays",
+        "link": "https://mail.ieeeaps.org/images/aps-pdf/ap25_awards_program.pdf#page=2",
+        "evidence": "https://mail.ieeeaps.org/images/aps-pdf/ap25_awards_program.pdf#page=2"
+      },
+      {
+        "name": "Negar Ebadi",
+        "value": "Lot Shafai 杰出成就奖",
+        "valueEn": "Lot Shafai Mid-Career Distinguished Achievement Award",
+        "detail": "用于生物医学的微波与毫米波天线和成像",
+        "detailEn": "Microwave and millimeter-wave antennas and imaging for biomedical applications",
+        "link": "https://mail.ieeeaps.org/images/aps-pdf/ap25_awards_program.pdf#page=2",
+        "evidence": "https://mail.ieeeaps.org/images/aps-pdf/ap25_awards_program.pdf#page=2"
+      },
+      {
+        "name": "Cynthia Furse",
+        "value": "Harrington–Mittra 计算电磁学奖",
+        "valueEn": "Harrington–Mittra Award in Computational Electromagnetics",
+        "detail": "生物电磁学中的时域有限差分方法",
+        "detailEn": "Finite-difference time-domain methods in bioelectromagnetics",
+        "link": "https://mail.ieeeaps.org/images/aps-pdf/ap25_awards_program.pdf#page=2",
+        "evidence": "https://mail.ieeeaps.org/images/aps-pdf/ap25_awards_program.pdf#page=2"
+      }
+    ]
+  }
+]

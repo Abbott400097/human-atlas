@@ -1,0 +1,1018 @@
+{
+  "nodes": [
+    {
+      "id": "physics",
+      "parent": null,
+      "zh": "物理学",
+      "en": "Physics",
+      "source": {
+        "label": "arXiv · Category taxonomy",
+        "url": "https://arxiv.org/category_taxonomy"
+      }
+    },
+    {
+      "id": "chemistry",
+      "parent": null,
+      "zh": "化学",
+      "en": "Chemistry",
+      "source": {
+        "label": "American Chemical Society · Areas of Chemistry",
+        "url": "https://www.acs.org/careers/chemical-sciences/areas.html"
+      }
+    },
+    {
+      "id": "mathematics",
+      "parent": null,
+      "zh": "数学",
+      "en": "Mathematics",
+      "source": {
+        "label": "MR & zbMATH · MSC2020",
+        "url": "https://mathscinet.ams.org/msc/msc2020.html"
+      }
+    },
+    {
+      "id": "electromagnetism",
+      "parent": "physics",
+      "zh": "电磁学",
+      "en": "Electromagnetism",
+      "source": {
+        "label": "MIT OCW · 8.02X · Roland & Dourmashkin",
+        "url": "https://ocw.mit.edu/courses/8-02x-physics-ii-electricity-magnetism-with-an-experimental-focus-spring-2005/pages/lecture-notes/"
+      }
+    },
+    {
+      "id": "em-awards",
+      "parent": "electromagnetism",
+      "zh": "天线与电波传播奖项",
+      "en": "Antennas & propagation awards",
+      "source": {
+        "label": "IEEE AP-S · 2025",
+        "url": "https://mail.ieeeaps.org/images/aps-pdf/ap25_awards_program.pdf#page=2"
+      },
+      "boards": [
+        "ieee-2025-electromagnetics"
+      ]
+    },
+    {
+      "id": "electrostatics",
+      "parent": "electromagnetism",
+      "zh": "静电学",
+      "en": "Electrostatics",
+      "source": {
+        "label": "MIT OCW · 8.02X · Roland & Dourmashkin",
+        "url": "https://ocw.mit.edu/courses/8-02x-physics-ii-electricity-magnetism-with-an-experimental-focus-spring-2005/pages/lecture-notes/"
+      }
+    },
+    {
+      "id": "magnetism",
+      "parent": "electromagnetism",
+      "zh": "磁场与磁力",
+      "en": "Magnetic fields & forces",
+      "source": {
+        "label": "MIT OCW · 8.02X · Roland & Dourmashkin",
+        "url": "https://ocw.mit.edu/courses/8-02x-physics-ii-electricity-magnetism-with-an-experimental-focus-spring-2005/pages/lecture-notes/"
+      }
+    },
+    {
+      "id": "circuits",
+      "parent": "electromagnetism",
+      "zh": "电路与电感",
+      "en": "Circuits & inductance",
+      "source": {
+        "label": "MIT OCW · 8.02X · Roland & Dourmashkin",
+        "url": "https://ocw.mit.edu/courses/8-02x-physics-ii-electricity-magnetism-with-an-experimental-focus-spring-2005/pages/lecture-notes/"
+      }
+    },
+    {
+      "id": "em-waves",
+      "parent": "electromagnetism",
+      "zh": "电磁波",
+      "en": "Electromagnetic waves",
+      "source": {
+        "label": "MIT OCW · 8.02X · Roland & Dourmashkin",
+        "url": "https://ocw.mit.edu/courses/8-02x-physics-ii-electricity-magnetism-with-an-experimental-focus-spring-2005/pages/lecture-notes/"
+      }
+    },
+    {
+      "id": "maxwell",
+      "parent": "electromagnetism",
+      "zh": "麦克斯韦方程组",
+      "en": "Maxwell’s equations",
+      "source": {
+        "label": "MIT OCW · 8.02X · Roland & Dourmashkin",
+        "url": "https://ocw.mit.edu/courses/8-02x-physics-ii-electricity-magnetism-with-an-experimental-focus-spring-2005/pages/lecture-notes/"
+      }
+    },
+    {
+      "id": "potential",
+      "parent": "electrostatics",
+      "zh": "电场与电势",
+      "en": "Electric field & potential",
+      "source": {
+        "label": "MIT OCW · 8.02X · Roland & Dourmashkin",
+        "url": "https://ocw.mit.edu/courses/8-02x-physics-ii-electricity-magnetism-with-an-experimental-focus-spring-2005/pages/lecture-notes/"
+      }
+    },
+    {
+      "id": "dielectrics",
+      "parent": "electrostatics",
+      "zh": "电容与电介质",
+      "en": "Capacitance & dielectrics",
+      "source": {
+        "label": "MIT OCW · 8.02X · Roland & Dourmashkin",
+        "url": "https://ocw.mit.edu/courses/8-02x-physics-ii-electricity-magnetism-with-an-experimental-focus-spring-2005/pages/lecture-notes/"
+      }
+    },
+    {
+      "id": "polarization",
+      "parent": "em-waves",
+      "zh": "偏振",
+      "en": "Polarization",
+      "source": {
+        "label": "MIT OCW · 8.02X · Roland & Dourmashkin",
+        "url": "https://ocw.mit.edu/courses/8-02x-physics-ii-electricity-magnetism-with-an-experimental-focus-spring-2005/pages/lecture-notes/"
+      }
+    },
+    {
+      "id": "scattering",
+      "parent": "em-waves",
+      "zh": "光散射",
+      "en": "Light scattering",
+      "source": {
+        "label": "MIT OCW · 8.02X · Roland & Dourmashkin",
+        "url": "https://ocw.mit.edu/courses/8-02x-physics-ii-electricity-magnetism-with-an-experimental-focus-spring-2005/pages/lecture-notes/"
+      }
+    },
+    {
+      "id": "optics",
+      "parent": "physics",
+      "zh": "光学",
+      "en": "Optics",
+      "source": {
+        "label": "arXiv · Category taxonomy",
+        "url": "https://arxiv.org/category_taxonomy"
+      }
+    },
+    {
+      "id": "quantum",
+      "parent": "physics",
+      "zh": "量子物理",
+      "en": "Quantum physics",
+      "source": {
+        "label": "arXiv · Category taxonomy",
+        "url": "https://arxiv.org/category_taxonomy"
+      }
+    },
+    {
+      "id": "condensed",
+      "parent": "physics",
+      "zh": "凝聚态物理",
+      "en": "Condensed matter",
+      "source": {
+        "label": "arXiv · Category taxonomy",
+        "url": "https://arxiv.org/category_taxonomy"
+      }
+    },
+    {
+      "id": "astro",
+      "parent": "physics",
+      "zh": "天体物理",
+      "en": "Astrophysics",
+      "source": {
+        "label": "arXiv · Category taxonomy",
+        "url": "https://arxiv.org/category_taxonomy"
+      }
+    },
+    {
+      "id": "plasma",
+      "parent": "physics",
+      "zh": "等离子体物理",
+      "en": "Plasma physics",
+      "source": {
+        "label": "arXiv · Category taxonomy",
+        "url": "https://arxiv.org/category_taxonomy"
+      }
+    },
+    {
+      "id": "fluids",
+      "parent": "physics",
+      "zh": "流体动力学",
+      "en": "Fluid dynamics",
+      "source": {
+        "label": "arXiv · Category taxonomy",
+        "url": "https://arxiv.org/category_taxonomy"
+      }
+    },
+    {
+      "id": "superconductivity",
+      "parent": "condensed",
+      "zh": "超导",
+      "en": "Superconductivity",
+      "source": {
+        "label": "arXiv · Category taxonomy",
+        "url": "https://arxiv.org/category_taxonomy"
+      }
+    },
+    {
+      "id": "softmatter",
+      "parent": "condensed",
+      "zh": "软物质",
+      "en": "Soft condensed matter",
+      "source": {
+        "label": "arXiv · Category taxonomy",
+        "url": "https://arxiv.org/category_taxonomy"
+      }
+    },
+    {
+      "id": "attosecond",
+      "parent": "optics",
+      "zh": "阿秒物理",
+      "en": "Attosecond physics",
+      "source": {
+        "label": "Nobel Prize",
+        "url": "https://www.nobelprize.org/uploads/2023/10/press-physicsprize2023.pdf#page=1"
+      },
+      "boards": [
+        "nobel-2023-attosecond-physics"
+      ]
+    },
+    {
+      "id": "physics-awards",
+      "parent": "physics",
+      "zh": "诺贝尔物理学奖",
+      "en": "Nobel Prize in Physics",
+      "source": {
+        "label": "Nobel Prize API",
+        "url": "https://www.nobelprize.org/prizes/lists/all-nobel-prizes/"
+      },
+      "boards": [
+        "nobel-physics"
+      ]
+    },
+    {
+      "id": "physics-community",
+      "parent": "physics",
+      "zh": "物理问答社区",
+      "en": "Physics Q&A",
+      "boards": [
+        "se-physics"
+      ]
+    },
+    {
+      "id": "analytical",
+      "parent": "chemistry",
+      "zh": "分析化学",
+      "en": "Analytical chemistry",
+      "source": {
+        "label": "American Chemical Society · Areas of Chemistry",
+        "url": "https://www.acs.org/careers/chemical-sciences/areas.html"
+      }
+    },
+    {
+      "id": "biochemistry",
+      "parent": "chemistry",
+      "zh": "生物化学",
+      "en": "Biochemistry",
+      "source": {
+        "label": "American Chemical Society · Areas of Chemistry",
+        "url": "https://www.acs.org/careers/chemical-sciences/areas.html"
+      }
+    },
+    {
+      "id": "chem-eng",
+      "parent": "chemistry",
+      "zh": "化学工程",
+      "en": "Chemical engineering",
+      "source": {
+        "label": "American Chemical Society · Areas of Chemistry",
+        "url": "https://www.acs.org/careers/chemical-sciences/areas.html"
+      }
+    },
+    {
+      "id": "inorganic",
+      "parent": "chemistry",
+      "zh": "无机化学",
+      "en": "Inorganic chemistry",
+      "source": {
+        "label": "American Chemical Society · Areas of Chemistry",
+        "url": "https://www.acs.org/careers/chemical-sciences/areas.html"
+      }
+    },
+    {
+      "id": "organic",
+      "parent": "chemistry",
+      "zh": "有机化学",
+      "en": "Organic chemistry",
+      "source": {
+        "label": "American Chemical Society · Areas of Chemistry",
+        "url": "https://www.acs.org/careers/chemical-sciences/areas.html"
+      }
+    },
+    {
+      "id": "physical-chem",
+      "parent": "chemistry",
+      "zh": "物理化学",
+      "en": "Physical chemistry",
+      "source": {
+        "label": "American Chemical Society · Areas of Chemistry",
+        "url": "https://www.acs.org/careers/chemical-sciences/areas.html"
+      }
+    },
+    {
+      "id": "chemistry-awards",
+      "parent": "chemistry",
+      "zh": "诺贝尔化学奖",
+      "en": "Nobel Prize in Chemistry",
+      "source": {
+        "label": "Nobel Prize API",
+        "url": "https://www.nobelprize.org/prizes/lists/all-nobel-prizes/"
+      },
+      "boards": [
+        "nobel-chemistry"
+      ]
+    },
+    {
+      "id": "icho",
+      "parent": "chemistry",
+      "zh": "国际化学奥林匹克竞赛",
+      "en": "International Chemistry Olympiad",
+      "boards": [
+        "icho-2026-individual"
+      ]
+    },
+    {
+      "id": "algebra",
+      "parent": "mathematics",
+      "zh": "代数",
+      "en": "Algebra",
+      "source": {
+        "label": "MR & zbMATH · MSC2020",
+        "url": "https://mathscinet.ams.org/msc/msc2020.html"
+      }
+    },
+    {
+      "id": "analysis",
+      "parent": "mathematics",
+      "zh": "分析",
+      "en": "Analysis",
+      "source": {
+        "label": "MR & zbMATH · MSC2020",
+        "url": "https://mathscinet.ams.org/msc/msc2020.html"
+      }
+    },
+    {
+      "id": "geometry",
+      "parent": "mathematics",
+      "zh": "几何",
+      "en": "Geometry",
+      "source": {
+        "label": "MR & zbMATH · MSC2020",
+        "url": "https://mathscinet.ams.org/msc/msc2020.html"
+      }
+    },
+    {
+      "id": "number-theory",
+      "parent": "mathematics",
+      "zh": "数论",
+      "en": "Number theory",
+      "source": {
+        "label": "MR & zbMATH · MSC2020",
+        "url": "https://mathscinet.ams.org/msc/msc2020.html"
+      }
+    },
+    {
+      "id": "combinatorics",
+      "parent": "mathematics",
+      "zh": "组合数学",
+      "en": "Combinatorics",
+      "source": {
+        "label": "MR & zbMATH · MSC2020",
+        "url": "https://mathscinet.ams.org/msc/msc2020.html"
+      }
+    },
+    {
+      "id": "probability",
+      "parent": "mathematics",
+      "zh": "概率论",
+      "en": "Probability",
+      "source": {
+        "label": "MR & zbMATH · MSC2020",
+        "url": "https://mathscinet.ams.org/msc/msc2020.html"
+      }
+    },
+    {
+      "id": "topology",
+      "parent": "mathematics",
+      "zh": "拓扑学",
+      "en": "Topology",
+      "source": {
+        "label": "MR & zbMATH · MSC2020",
+        "url": "https://mathscinet.ams.org/msc/msc2020.html"
+      }
+    },
+    {
+      "id": "logic",
+      "parent": "mathematics",
+      "zh": "数理逻辑",
+      "en": "Mathematical logic",
+      "source": {
+        "label": "MR & zbMATH · MSC2020",
+        "url": "https://mathscinet.ams.org/msc/msc2020.html"
+      }
+    },
+    {
+      "id": "real-analysis",
+      "parent": "analysis",
+      "zh": "实分析",
+      "en": "Real analysis",
+      "source": {
+        "label": "MR & zbMATH · MSC2020",
+        "url": "https://mathscinet.ams.org/msc/msc2020.html"
+      }
+    },
+    {
+      "id": "complex-analysis",
+      "parent": "analysis",
+      "zh": "复分析",
+      "en": "Complex analysis",
+      "source": {
+        "label": "MR & zbMATH · MSC2020",
+        "url": "https://mathscinet.ams.org/msc/msc2020.html"
+      }
+    },
+    {
+      "id": "functional-analysis",
+      "parent": "analysis",
+      "zh": "泛函分析",
+      "en": "Functional analysis",
+      "source": {
+        "label": "MR & zbMATH · MSC2020",
+        "url": "https://mathscinet.ams.org/msc/msc2020.html"
+      }
+    },
+    {
+      "id": "linear-algebra",
+      "parent": "algebra",
+      "zh": "线性代数",
+      "en": "Linear algebra",
+      "source": {
+        "label": "MR & zbMATH · MSC2020",
+        "url": "https://mathscinet.ams.org/msc/msc2020.html"
+      }
+    },
+    {
+      "id": "group-theory",
+      "parent": "algebra",
+      "zh": "群论",
+      "en": "Group theory",
+      "source": {
+        "label": "MR & zbMATH · MSC2020",
+        "url": "https://mathscinet.ams.org/msc/msc2020.html"
+      }
+    },
+    {
+      "id": "commutative-algebra",
+      "parent": "algebra",
+      "zh": "交换代数",
+      "en": "Commutative algebra",
+      "source": {
+        "label": "MR & zbMATH · MSC2020",
+        "url": "https://mathscinet.ams.org/msc/msc2020.html"
+      }
+    },
+    {
+      "id": "imo",
+      "parent": "mathematics",
+      "zh": "国际数学奥林匹克竞赛",
+      "en": "International Mathematical Olympiad",
+      "boards": [
+        "imo-2026-individual"
+      ]
+    },
+    {
+      "id": "math-community",
+      "parent": "mathematics",
+      "zh": "数学研究问答",
+      "en": "Research mathematics Q&A",
+      "boards": [
+        "se-mathoverflow"
+      ]
+    },
+    {
+      "id": "robotics",
+      "parent": null,
+      "zh": "机器人学",
+      "en": "Robotics",
+      "source": {
+        "label": "arXiv · Category taxonomy",
+        "url": "https://arxiv.org/category_taxonomy"
+      }
+    },
+    {
+      "id": "manipulation",
+      "parent": "robotics",
+      "zh": "灵巧操作",
+      "en": "Dexterous manipulation",
+      "source": {
+        "label": "Science of Intelligence · RSS 2026 award report",
+        "url": "https://www.scienceofintelligence.de/what-a-robotic-hand-can-teach-us-about-intelligence-scioi-spokesperson-oliver-brock-receives-test-of-time-award-rss/"
+      }
+    },
+    {
+      "id": "robotic-hands",
+      "parent": "manipulation",
+      "zh": "机器人手",
+      "en": "Robotic hands",
+      "source": {
+        "label": "Science of Intelligence · RSS 2026 award report",
+        "url": "https://www.scienceofintelligence.de/what-a-robotic-hand-can-teach-us-about-intelligence-scioi-spokesperson-oliver-brock-receives-test-of-time-award-rss/"
+      },
+      "boards": [
+        "rss-rbo-hand-2"
+      ]
+    },
+    {
+      "id": "robotics-community",
+      "parent": "robotics",
+      "zh": "机器人技术问答",
+      "en": "Robotics Q&A",
+      "boards": [
+        "se-robotics"
+      ]
+    },
+    {
+      "id": "music",
+      "parent": null,
+      "zh": "音乐",
+      "en": "Music"
+    },
+    {
+      "id": "piano",
+      "parent": "music",
+      "zh": "钢琴演奏",
+      "en": "Piano performance",
+      "source": {
+        "label": "Fryderyk Chopin Institute",
+        "url": "https://www.chopincompetition.pl/en/newsroom/eric-lu-wins-the-19th-chopin-competition?id=131&type=news"
+      }
+    },
+    {
+      "id": "chopin",
+      "parent": "piano",
+      "zh": "肖邦国际钢琴比赛",
+      "en": "International Chopin Piano Competition",
+      "source": {
+        "label": "Fryderyk Chopin Institute",
+        "url": "https://storage.nifc.pl/web_files/_plik/file_manager_pmp/files/883961_Chopin_Competition_2025_results.pdf#page=4"
+      },
+      "boards": [
+        "chopin-2025-stage3",
+        "chopin-2025-jury"
+      ]
+    },
+    {
+      "id": "music-theory",
+      "parent": "music",
+      "zh": "音乐实践与理论问答",
+      "en": "Music practice & theory Q&A",
+      "boards": [
+        "se-music"
+      ]
+    },
+    {
+      "id": "historic-music",
+      "parent": "music",
+      "zh": "历史奥运音乐竞赛",
+      "en": "Olympic music competitions",
+      "boards": [
+        "olympic-art-music"
+      ]
+    },
+    {
+      "id": "film",
+      "parent": null,
+      "zh": "电影与影像",
+      "en": "Film & imaging"
+    },
+    {
+      "id": "editing",
+      "parent": "film",
+      "zh": "电影剪辑",
+      "en": "Film editing",
+      "source": {
+        "label": "Press Information Bureau, Government of India",
+        "url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2286143&lang=1&reg=3"
+      },
+      "boards": [
+        "india-national-film-editing-2024"
+      ]
+    },
+    {
+      "id": "video",
+      "parent": "film",
+      "zh": "录像艺术",
+      "en": "Video art",
+      "boards": [
+        "moma-video"
+      ]
+    },
+    {
+      "id": "photo",
+      "parent": "film",
+      "zh": "摄影",
+      "en": "Photography",
+      "boards": [
+        "moma-photograph",
+        "se-photo"
+      ]
+    },
+    {
+      "id": "trades",
+      "parent": null,
+      "zh": "工艺与技能",
+      "en": "Skilled trades"
+    },
+    {
+      "id": "woodwork",
+      "parent": "trades",
+      "zh": "木工",
+      "en": "Woodworking",
+      "source": {
+        "label": "O*NET · 51-7011.00",
+        "url": "https://www.onetonline.org/link/summary/51-7011.00"
+      }
+    },
+    {
+      "id": "cabinetmaking",
+      "parent": "woodwork",
+      "zh": "家具制作",
+      "en": "Cabinetmaking",
+      "source": {
+        "label": "WorldSkills International",
+        "url": "https://api.worldskills.org/resources/download/26473/28667/29717?l=en#page=131"
+      },
+      "boards": [
+        "worldskills-lyon-2024-cabinetmaking-score",
+        "worldskills-lyon-2024-cabinetmaking"
+      ]
+    },
+    {
+      "id": "cooking",
+      "parent": "trades",
+      "zh": "烹饪问答",
+      "en": "Cooking Q&A",
+      "boards": [
+        "se-cooking"
+      ]
+    },
+    {
+      "id": "sport",
+      "parent": null,
+      "zh": "体育与竞技",
+      "en": "Sports & competition"
+    },
+    {
+      "id": "athletics",
+      "parent": "sport",
+      "zh": "田径",
+      "en": "Athletics"
+    },
+    {
+      "id": "aquatics",
+      "parent": "sport",
+      "zh": "水上运动",
+      "en": "Aquatics"
+    },
+    {
+      "id": "racket",
+      "parent": "sport",
+      "zh": "球拍运动",
+      "en": "Racket sports"
+    },
+    {
+      "id": "gymnastics",
+      "parent": "sport",
+      "zh": "体操",
+      "en": "Gymnastics"
+    },
+    {
+      "id": "motorsport",
+      "parent": "sport",
+      "zh": "赛车",
+      "en": "Motorsport"
+    },
+    {
+      "id": "chess",
+      "parent": "sport",
+      "zh": "国际象棋",
+      "en": "Chess"
+    },
+    {
+      "id": "cubing",
+      "parent": "sport",
+      "zh": "速拧",
+      "en": "Speedcubing"
+    },
+    {
+      "id": "100m",
+      "parent": "athletics",
+      "zh": "百米短跑",
+      "en": "100 metres",
+      "boards": [
+        "ath-100-men",
+        "ath-100-women"
+      ]
+    },
+    {
+      "id": "swimming",
+      "parent": "aquatics",
+      "zh": "游泳",
+      "en": "Swimming",
+      "boards": [
+        "paris24-swimming"
+      ]
+    },
+    {
+      "id": "diving",
+      "parent": "aquatics",
+      "zh": "跳水",
+      "en": "Diving",
+      "boards": [
+        "paris24-diving"
+      ]
+    },
+    {
+      "id": "badminton",
+      "parent": "racket",
+      "zh": "羽毛球",
+      "en": "Badminton",
+      "boards": [
+        "paris24-badminton"
+      ]
+    },
+    {
+      "id": "tennis",
+      "parent": "racket",
+      "zh": "网球",
+      "en": "Tennis",
+      "boards": [
+        "paris24-tennis",
+        "tennis-atp",
+        "tennis-wta"
+      ]
+    },
+    {
+      "id": "table-tennis",
+      "parent": "racket",
+      "zh": "乒乓球",
+      "en": "Table tennis",
+      "boards": [
+        "paris24-table-tennis"
+      ]
+    },
+    {
+      "id": "artistic",
+      "parent": "gymnastics",
+      "zh": "巴黎奥运体操",
+      "en": "Paris Olympic gymnastics",
+      "boards": [
+        "paris24-gymnastics"
+      ]
+    },
+    {
+      "id": "track-field",
+      "parent": "athletics",
+      "zh": "巴黎奥运田径",
+      "en": "Paris Olympic athletics",
+      "boards": [
+        "paris24-athletics"
+      ]
+    },
+    {
+      "id": "f1",
+      "parent": "motorsport",
+      "zh": "一级方程式",
+      "en": "Formula One",
+      "boards": [
+        "f1-racewins",
+        "f1-podiums",
+        "f1-polepositions",
+        "f1-fastestlaps",
+        "f1-championshipwins",
+        "f1-racestarts",
+        "f1-grandslams"
+      ]
+    },
+    {
+      "id": "standard",
+      "parent": "chess",
+      "zh": "标准国际象棋",
+      "en": "Standard chess",
+      "boards": [
+        "fide-open",
+        "chess-bullet",
+        "chess-blitz",
+        "chess-rapid",
+        "chess-classical",
+        "chess-ultraBullet"
+      ]
+    },
+    {
+      "id": "variants",
+      "parent": "chess",
+      "zh": "变体国际象棋",
+      "en": "Chess variants",
+      "boards": [
+        "chess-crazyhouse",
+        "chess-chess960",
+        "chess-kingOfTheHill",
+        "chess-threeCheck",
+        "chess-antichess",
+        "chess-atomic",
+        "chess-horde",
+        "chess-racingKings"
+      ]
+    },
+    {
+      "id": "cube333",
+      "parent": "cubing",
+      "zh": "三阶魔方",
+      "en": "3×3×3 Cube",
+      "source": {
+        "label": "World Cube Association",
+        "url": "https://www.worldcubeassociation.org/results/rankings/333/single"
+      },
+      "boards": [
+        "wca-333",
+        "wca-333-average"
+      ]
+    },
+    {
+      "id": "cube-blind",
+      "parent": "cubing",
+      "zh": "盲拧",
+      "en": "Blindfolded solving",
+      "boards": [
+        "wca-333bf",
+        "wca-444bf",
+        "wca-555bf",
+        "wca-333bf-average",
+        "wca-444bf-average",
+        "wca-555bf-average"
+      ]
+    },
+    {
+      "id": "art",
+      "parent": null,
+      "zh": "视觉艺术与设计",
+      "en": "Visual arts & design"
+    },
+    {
+      "id": "painting",
+      "parent": "art",
+      "zh": "绘画",
+      "en": "Painting",
+      "source": {
+        "label": "MoMA · Collection",
+        "url": "https://github.com/MuseumofModernArt/collection"
+      },
+      "boards": [
+        "moma-painting",
+        "olympic-art-painting"
+      ]
+    },
+    {
+      "id": "sculpture",
+      "parent": "art",
+      "zh": "雕塑",
+      "en": "Sculpture",
+      "source": {
+        "label": "MoMA · Collection",
+        "url": "https://github.com/MuseumofModernArt/collection"
+      },
+      "boards": [
+        "moma-sculpture",
+        "olympic-art-sculpturing"
+      ]
+    },
+    {
+      "id": "architecture",
+      "parent": "art",
+      "zh": "建筑",
+      "en": "Architecture",
+      "source": {
+        "label": "MoMA · Collection",
+        "url": "https://github.com/MuseumofModernArt/collection"
+      },
+      "boards": [
+        "moma-architecture",
+        "olympic-art-architecture"
+      ]
+    },
+    {
+      "id": "print",
+      "parent": "art",
+      "zh": "版画",
+      "en": "Printmaking",
+      "source": {
+        "label": "MoMA · Collection",
+        "url": "https://github.com/MuseumofModernArt/collection"
+      },
+      "boards": [
+        "moma-print"
+      ]
+    },
+    {
+      "id": "installation",
+      "parent": "art",
+      "zh": "装置",
+      "en": "Installation",
+      "source": {
+        "label": "MoMA · Collection",
+        "url": "https://github.com/MuseumofModernArt/collection"
+      },
+      "boards": [
+        "moma-installation"
+      ]
+    },
+    {
+      "id": "collage",
+      "parent": "art",
+      "zh": "拼贴",
+      "en": "Collage",
+      "source": {
+        "label": "MoMA · Collection",
+        "url": "https://github.com/MuseumofModernArt/collection"
+      },
+      "boards": [
+        "moma-collage"
+      ]
+    },
+    {
+      "id": "design",
+      "parent": "art",
+      "zh": "设计",
+      "en": "Design",
+      "source": {
+        "label": "MoMA · Collection",
+        "url": "https://github.com/MuseumofModernArt/collection"
+      },
+      "boards": [
+        "moma-design"
+      ]
+    },
+    {
+      "id": "drawing",
+      "parent": "art",
+      "zh": "素描",
+      "en": "Drawing",
+      "source": {
+        "label": "MoMA · Collection",
+        "url": "https://github.com/MuseumofModernArt/collection"
+      },
+      "boards": [
+        "moma-drawing"
+      ]
+    },
+    {
+      "id": "waveguides",
+      "parent": "em-waves",
+      "zh": "波导",
+      "en": "Waveguides",
+      "source": {
+        "label": "MIT OCW · Electromagnetic Fields and Energy",
+        "url": "https://ocw.mit.edu/courses/res-6-001-electromagnetic-fields-and-energy-spring-2008/e7b7eabc9d1921d231a012c6d0b94f93_13.pdf#page=26"
+      }
+    },
+    {
+      "id": "rectangular-waveguides",
+      "parent": "waveguides",
+      "zh": "矩形波导",
+      "en": "Rectangular waveguides",
+      "source": {
+        "label": "MIT OCW · Electromagnetic Fields and Energy",
+        "url": "https://ocw.mit.edu/courses/res-6-001-electromagnetic-fields-and-energy-spring-2008/e7b7eabc9d1921d231a012c6d0b94f93_13.pdf#page=26"
+      }
+    },
+    {
+      "id": "transverse-electric-modes",
+      "parent": "rectangular-waveguides",
+      "zh": "横电模（TE）",
+      "en": "Transverse electric modes (TE)",
+      "source": {
+        "label": "MIT OCW · 6.013 Electromagnetics and Applications",
+        "url": "https://ocw.mit.edu/courses/6-013-electromagnetics-and-applications-spring-2009/MIT6_013S09_lec16.pdf#page=5"
+      }
+    },
+    {
+      "id": "te10-mode",
+      "parent": "transverse-electric-modes",
+      "zh": "TE₁₀ 基模",
+      "en": "Dominant TE₁₀ mode",
+      "source": {
+        "label": "MIT OCW · 6.013 Electromagnetics and Applications",
+        "url": "https://ocw.mit.edu/courses/6-013-electromagnetics-and-applications-spring-2009/MIT6_013S09_lec16.pdf#page=5"
+      }
+    }
+  ]
+}

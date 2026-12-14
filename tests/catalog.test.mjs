@@ -42,7 +42,7 @@ test('editorial awards and contribution credits stay outside numeric ranking',()
   assert.ok(b.rows.every(r=>r.rank===undefined&&r.link.startsWith('https://')&&r.detailEn),b.id);
  }
  const chopin=records.find(b=>b.id==='chopin-2025-jury');
- assert.deepEqual(chopin.rows.map(r=>[r.officialPrize,r.publishedScore]),[[1,22.43],[2,22.15],[3,21.45]]);
+ assert.deepEqual(chopin.rows.map(r=>[r.officialPrize,r.publishedScore]),[[1,22.43],[2,22.15],[3,21.45],[4,21.30],[4,21.30],[5,21.03],[5,21.01],[6,20.91],[null,20.84],[null,20.72],[null,20.63]]);
  assert.match(chopin.descEn,/shared fifth prize/);
  const cabinet=records.find(b=>b.id==='worldskills-lyon-2024-cabinetmaking');
  assert.match(cabinet.descEn,/740 all received silver/);
@@ -58,4 +58,36 @@ test('published records and rankings have English metadata without changing orig
  const leader=boards.find(b=>b.id==='wca-333-average').rows[0];
  assert.match(leader.name,/王艺衡/);
  assert.match(leader.detailEn,/3\.68 \+ 3\.41 \+ 3\.45/);
+});
+
+test('Chopin stage shows all 20 entrants with true computed ties separate from jury prizes',()=>{
+ const b=boards.find(b=>b.id==='chopin-2025-stage3');
+ const {rows}=rankBoard(b);
+ assert.equal(rows.length,20);
+ assert.equal(rows.filter(r=>r.advanced).length,11);
+ assert.deepEqual(rows.slice(0,5).map(r=>[r.rank,r.name]),[
+  [1,'Eric Lu'],[2,'Kevin Chen'],[3,'Zitong Wang'],[4,'Tianyou Li'],[5,'Shiori Kuwahara']
+ ]);
+ assert.deepEqual(rows.slice(9,12).map(r=>r.rank),[10,10,12]);
+ assert.ok(rows.every(r=>r.evidence.endsWith('#page=4')));
+ assert.equal(rows.at(-1).rank,20);
+ assert.match(b.descEn,/not final prizes or a worldwide ranking/);
+});
+test('Lyon cabinetmaking score ranks are distinct from awards and preserve displayed ties',()=>{
+ const b=boards.find(b=>b.id==='worldskills-lyon-2024-cabinetmaking-score');
+ const {rows}=rankBoard(b);
+ assert.equal(rows.length,22);
+ assert.equal(rows[0].score,750);
+ assert.deepEqual(rows.slice(14,17).map(r=>r.rank),[15,15,17]);
+ assert.ok(rows.every(r=>r.evidence.includes('#page=131')));
+});
+test('Olympiad standing slices match the published rank, retain ties, and cite organizers',()=>{
+ for(const [id,n] of [['imo-2026-individual',33],['icho-2026-individual',30]]){
+  const b=boards.find(b=>b.id===id), rows=rankBoard(b).rows;
+  assert.equal(rows.length,n);
+  assert.ok(rows.every(r=>r.rank===r.officialRank&&r.evidence===b.url),id);
+ }
+ const ieee=boards.find(b=>b.id==='ieee-2025-electromagnetics');
+ assert.equal(ieee.kind,'record');
+ assert.ok(ieee.rows.every(r=>!r.rank&&r.link.includes('ieeeaps.org')));
 });

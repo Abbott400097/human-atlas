@@ -1,7 +1,9 @@
+import {sourceLedger} from './provenance.mjs';
+import {sourceReceipt, numberedSources} from './receipts.mjs';
 import {rankBoard} from './scoring.mjs';
 import {t,toggle,group,metric,unit,name,english,description} from './locale.js';
 const $=s=>document.querySelector(s),v=$('#view');
-const data=await fetch('./catalog.json').then(r=>{if(!r.ok)throw Error('catalog');return r.json()}).catch(()=>null);
+const data=await fetch('./catalog.json?v=proof-1').then(r=>{if(!r.ok)throw Error('catalog');return r.json()}).catch(()=>null);
 if(!data){v.innerHTML='<p class="wrap">请刷新重试。 / Please reload to retry.</p>';throw Error('catalog unavailable')}
 const {boards,built}=data, byId=new Map(boards.map(b=>[b.id,b]));
 const e=(s='')=>String(s).replace(/[&<>"']/g,x=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[x]));
@@ -14,55 +16,136 @@ const count=k=>boards.filter(b=>b.kind===k).length;
 const when=new Date(built).toISOString().slice(0,10);
 const page=s=>'<section class="wrap page"><a href="#directory" class="breadcrumb">← '+t('领域索引','Index')+'</a>'+s+'</section>';
 const base='https://github.com/Abbott400097/human-atlas';
-const features=['chopin-2025-jury','f1-racewins','wca-333-average','india-national-film-editing-2024','nobel-2023-attosecond-physics','rss-rbo-hand-2'];
-// Each register has its own unit and scope. Prize and credit rows retain source order.
-const publishedGroups=[...new Set(boards.filter(b=>b.kind!=='planned').map(b=>b.group))].map(g=>[g,boards.filter(b=>b.group===g&&b.kind!=='planned').length]).sort((a,b)=>b[1]-a[1]);
-const fields=()=>[
- ['nobel-2023-attosecond-physics',t('阿秒物理','Attosecond physics'),t('2023 诺贝尔物理学奖 · 共同得主','2023 Nobel Prize in Physics · Co-laureates'),r=>t(r.detail,r.detailEn)],
- ['wca-333-average',t('魔方速拧','Speedcubing'),t('WCA · 三阶五次平均用时','WCA · 3×3×3 average of five'),r=>r.value.toFixed(2)+t(' 秒',' s')],
- ['chopin-2025-jury',t('钢琴演奏','Piano'),t('2025 肖邦国际钢琴比赛 · 评委会授奖','2025 Chopin Competition · Jury awards'),r=>t(r.value,r.valueEn)],
- ['f1-racewins',t('一级方程式','Formula 1'),t('F1DB · 车手生涯大奖赛胜场','F1DB · Career Grand Prix victories'),r=>r.value+t(' 胜',' wins')],
- ['rss-rbo-hand-2',t('机器人学','Robotics'),t('RSS 2026 时间检验奖 · 论文共同作者','RSS 2026 Test of Time · Paper co-authors'),r=>r.value+' · 2014'],
- ['india-national-film-editing-2024',t('电影剪辑','Film editing'),t('第 72 届印度国家电影奖 · 最佳剪辑','72nd Indian National Film Awards · Editing'),r=>r.value+' · '+t(r.detail,r.detailEn).split(' · ').at(-1)]
-];
-function register([id,title,context,result]){
- const b=byId.get(id);
- if(!b?.rows?.length)return '';
- const ranked=b.kind==='ranked';
- const people=(ranked?rankBoard(spec(b,b.rows,b.asOf??built)).rows:b.rows).slice(0,3);
- const url='#board/'+id;
- return `<section class="register" aria-labelledby="reg-${id}"><h2 id="reg-${id}"><a id="open-${id}" href="${url}">${title}<span class="open-label">${ranked?t('完整榜单','Standings'):t('完整档案','Archive')} →</span></a></h2>
- <p>${context}</p>
- ${people.map((r,i)=>{
- const n=r.name.match(/^(.+?) \((.+)\)$/);
- const person=n?t(n[2],n[1]):r.name;
- const proof=id==='wca-333-average'?r.evidence:r.link;
- return `<div class="entry"><a class="result" id="read-${id}-${i}" href="${url}">${ranked?'<span class="position">'+pad(r.rank)+'</span>':''}<strong>${e(person)}</strong><span class="outcome${ranked?' measured':''}">${e(result(r))}</span></a><a class="proof" href="${safe(proof||b.url)}" target="_blank" rel="noopener noreferrer" aria-label="${e(person)} · ${t('查看原始来源（新窗口）','Open source (new window)')}" title="${e(b.source)}">${t('来源','Source')} ↗</a></div>`;
- }).join('')}</section>`;
+const features=['chopin-2025-stage3','f1-racewins','wca-333-average','india-national-film-editing-2024','nobel-2023-attosecond-physics','rss-rbo-hand-2'];
+// The subject tree is a navigation aid. Attaching a board never changes its scope.
+const subjectData=await fetch('./subjects.json?v=explore-1').then(r=>r.ok?r.json():null).catch(()=>null);
+const nodes=subjectData?.nodes||[],lookup=new Map(nodes.map(n=>[n.id,n]));
+const children=new Map(),boardBranches=new Map();
+for(const n of nodes){
+ const parent=n.parent||null;
+ if(!children.has(parent))children.set(parent,[]);
+ children.get(parent).push(n);
+ for(const id of n.boards||[])if(!boardBranches.has(id))boardBranches.set(id,n);
 }
-function home(){
- const total=boards.length-count('planned');
- v.innerHTML=`<section class="wrap hall" aria-labelledby="hall-title">
- <div class="mast"><h1 id="hall-title">${t('人类名人堂','Hall of Fame')}</h1><p>${t('六项精选 · 各领域独立排名或授奖。','Six selections · No cross-field ranking.')}</p><time datetime="${when}">${t('数据快照','Snapshot')}　${when}</time></div>
- <div class="jump" role="group" aria-label="${t('按领域浏览','Browse by field')}">
- <a id="browse-all" href="#field/all">${t('全部已收录','Published')} <b>${total}</b></a>
- ${publishedGroups.map(([g,n],i)=>`<a id="browse-${i}" href="#field/${encodeURIComponent(g)}">${e(group(g))} <b>${n}</b></a>`).join('')}</div>
- <div class="registers">${fields().map(register).join('')}</div></section>`+directory();
- $('.hall').onclick=ev=>{const a=ev.target.closest('a[id]');
- if(a&&a.hash===location.hash&&!ev.ctrlKey&&!ev.metaKey&&!ev.shiftKey&&!ev.altKey){ev.preventDefault();history.replaceState(null,'');route();return}
- if(a)history.replaceState({scroll:window.scrollY,anchor:a.id,atlasFilters:{...filters}},'')};
- bindDirectory();
+const kids=n=>children.get(n?.id||null)||[];
+const term=n=>e(t(n.zh,n.en));
+const pathTo=n=>{
+ const a=[];
+ while(n&&!a.includes(n)){a.unshift(n);n=lookup.get(n.parent)}
+ return a;
+};
+const uri=n=>'#subject/'+encodeURIComponent(n.id);
+const branchLink=n=>'<a href="'+uri(n)+'">'+term(n)+'</a>';
+const attached=n=>(n.boards||[]).map(id=>byId.get(id)).filter(b=>b&&b.kind!=='planned');
+const descendantLists=n=>[...new Set(nodes.filter(x=>pathTo(x).includes(n)).flatMap(attached))];
+const boardTrail=id=>{
+ const n=boardBranches.get(id);
+ return n?'<a href="#subjects">'+t('学科目录','Subjects')+'</a> / '+pathTo(n).map(branchLink).join(' / '):'<a href="#directory">'+t('领域索引','Index')+'</a> / '+e(group(byId.get(id).group));
+};
+const listLink=b=>`<li><a href="#board/${encodeURIComponent(b.id)}">${e(name(b))}</a><small>${badge(b)}${b.rows?.length?' · '+b.rows.length+t(' 条',' entries'):''}</small></li>`;
+const branch=n=>{
+ const lower=kids(n),size=lower.length;
+ return `<section class="branch"><h2>${branchLink(n)}${size?'<small>'+size+t(' 个分支',' branches')+'</small>':''}</h2>
+ <ul>${lower.map(x=>'<li>'+branchLink(x)+(kids(x).length?'<span aria-label="'+kids(x).length+t(' 个分支',' branches')+'">'+kids(x).length+'</span>':'')+'</li>').join('')}</ul></section>`;
+};
+let treeQuery='';
+function subjects(id='',preserve=false){
+ const n=lookup.get(id);
+ if(!preserve)treeQuery=history.state?.treeQuery||'';
+ if(id&&!n){v.innerHTML=page('<h1>'+t('未找到该学科','Subject not found')+'</h1><a href="#subjects">'+t('学科目录','Subjects')+'</a>');return}
+ const family=n?pathTo(n):[],peers=n?kids(lookup.get(n.parent)).filter(x=>x!==n):[];
+ const lists=n?attached(n):[],other=n?descendantLists(n).filter(b=>!lists.includes(b)):[];
+ const source=n?.source;
+ const title=n?term(n):t('学科与领域','Subjects & fields');
+ document.title=(n?t(n.zh,n.en):title)+' · Human Atlas';
+ const subgroups=kids(n).filter(x=>kids(x).length),leaves=kids(n).filter(x=>!kids(x).length);
+ const indexLabel=t('学科目录','Subjects');
+ const crumbs=n?'<div class="crumbs"><a href="#subjects">'+indexLabel+'</a>'+family.slice(0,-1).map(x=>' <span>/</span> '+branchLink(x)).join('')+' <span>/</span> <strong aria-current="page">'+title+'</strong></div>':'';
+ const boardSection=(heading,items)=>items.length?'<section class="reading"><h2>'+heading+'</h2><ul>'+items.map(listLink).join('')+'</ul></section>':'';
+
+ v.innerHTML=`<section class="wrap tree">${crumbs}
+ <div class="treehead"><div><h1>${title}</h1>
+ <p>${n?[t('第 '+family.length+' 级','Level '+family.length),kids(n).length?kids(n).length+t(' 个直属分支',' direct branches'):'',lists.length?lists.length+t(' 个本级条目',' attached lists'):'',other.length?other.length+t(' 个下级条目',' descendant lists'):''].filter(Boolean).join('　'):kids().length+t(' 个一级领域',' fields')+'　'+nodes.length+t(' 个分类',' topics')}</p></div>
+ <label><span>${t('检索分类','Find a subject')}</span><input id="tree-query" type="search" autocomplete="off" placeholder="${t('电磁学、钢琴、数学…','Electromagnetism, piano, math…')}" value="${e(treeQuery)}"></label></div>
+ <div id="matches" hidden></div><div id="branches">
+ ${!n?'<div class="treegrid">'+kids().map(branch).join('')+'</div>':
+ `<div class="treeframe"><div>
+ ${subgroups.length?'<div class="treegrid">'+subgroups.map(branch).join('')+'</div>':''}
+ ${leaves.length?'<section class="leaves"><h2>'+t(subgroups.length?'其他直属分支':'下一级分类',subgroups.length?'Other direct branches':'Subtopics')+'</h2><ul>'+leaves.map(x=>'<li>'+branchLink(x)+'</li>').join('')+'</ul></section>':''}
+ ${boardSection(t('本级榜单与档案','Lists and records here'),lists)}
+ ${!lists.length&&!other.length?'<p class="no-list">'+t('本级暂无独立榜单。','No standalone ranking for this topic.')+'</p>':''}
+ ${boardSection(t('下级分类中的条目','Lists filed under subtopics'),other)}
+ ${source?'<p class="tree-source">'+t('分类参考　','Classification source: ')+link(source.url,source.label)+'</p>':''}
+ </div>
+ <aside>${peers.length?'<h2>'+t('同级分类','Sibling topics')+'</h2><ul>'+peers.map(x=>'<li>'+branchLink(x)+'</li>').join('')+'</ul>':''}
+ <a href="#explore">${t('检索所有人物与榜单','Search all people and lists')}</a></aside></div>`}
+ </div></section>${n?'':outlineIndex()}`;
+ const q=$('#tree-query'),matches=$('#matches');
+ const markLinks=()=>document.querySelectorAll('.tree a').forEach((a,i)=>{a.id='topic-link-'+i});
+ const search=()=>{
+  treeQuery=q.value;
+  const words=fold(treeQuery.normalize('NFKC')).trim().split(/\s+/).filter(Boolean);
+  matches.hidden=!words.length;$('#branches').hidden=!!words.length;
+  if(words.length){
+   const found=nodes.filter(x=>{const key=fold([x.zh,x.en,x.id].join(' ').normalize('NFKC'));return words.every(w=>key.includes(w))});
+   matches.innerHTML='<p role="status">'+found.length+t(' 个分类',' subjects')+'</p><ul>'+found.map(x=>'<li>'+branchLink(x)+'<small>'+pathTo(x).slice(0,-1).map(term).join(' / ')+'</small></li>').join('')+'</ul><a href="#explore/find/'+encodeURIComponent(treeQuery)+'">'+t('搜索人物与榜单','Search people and lists')+'</a>';
+  }else matches.innerHTML='';
+  markLinks();
+ };
+ q.oninput=search;search();
+ $('.tree').onclick=ev=>{const a=ev.target.closest('a[id]');if(a&&a.hash===location.hash&&!ev.ctrlKey&&!ev.metaKey&&!ev.shiftKey&&!ev.altKey){ev.preventDefault();q.value='';search();v.focus();return}
+  if(a)history.replaceState({scroll:scrollY,anchor:a.id,treeQuery,atlasFilters:{...filters}},'')};
+ if(!n)bindOutline();
 }
 const groups=[...new Set(boards.map(b=>b.group))].sort((a,b)=>a.localeCompare(b,'zh'));
 const fold=x=>String(x).normalize('NFD').replace(/[\u0300-\u036f’']/g,'').toLowerCase();
 const searchData=new Map(boards.map(b=>[b.id,fold([b.name,b.alias,english(b),b.group,b.directoryCode,b.id,b.source,b.id==='rss-rbo-hand-2'?'机器人 robotics':'',b.id.startsWith('wca-')?'魔方 cubing rubik cube':''].join(' '))]));
-const filters={q:'',group:'',kind:'published',p:0};
-const directory=()=>`<section class="wrap section" id="directory">
- <div class="headrow"><h2>${t('领域索引','The index')}</h2><div class="coverage">${t('可复算榜','Ranked')} <b>${count('ranked')}</b>　${t('在线榜','Live')} <b>${count('live')}</b>　${t('档案','Archives')} <b>${count('record')}</b>　${t('外部','External')} <b>${count('external')}</b></div></div>
+const filters={mode:'',q:'',group:'',kind:'published',p:0};
+// Use the same taxonomy as #subjects. Boards are visible only when their parent is opened.
+function outline(n){
+ const dots=kids(n),lists=attached(n),count=descendantLists(n).length;
+ if(!dots.length&&!lists.length)return '<li class="terminal">'+branchLink(n)+'</li>';
+ const meta=[dots.length?dots.length+t(' 分支',' branches'):'',count?count+t(' 条目',' lists'):''].filter(Boolean).join(' · ');
+ return `<li><details id="fold-${e(n.id)}"><summary>${term(n)} <small>${meta}</small></summary>
+ <ul><li class="overview"><a href="${uri(n)}">${t('查看','About ')}${term(n)}</a></li>
+ ${dots.map(outline).join('')}${lists.map(listLink).join('')}</ul></details></li>`;
+}
+const outlineIndex=()=>`<section class="wrap catalogue" aria-labelledby="catalog-title">
+ <div class="catline"><h2 id="catalog-title">${t('领域索引','Subject index')}</h2>
+ <button type="button" id="collapse">${t('全部收起','Collapse all')}</button>
+ <a href="#explore">${t('探索与检索','Explore and search')}</a></div>
+ <ul class="outlines">${kids().map(outline).join('')}</ul>
+ <a class="unfiled" href="#explore/unfiled">${t('尚未归入目录','Not yet classified')} · ${boards.filter(b=>b.kind!=='planned'&&!boardBranches.has(b.id)).length}</a>
+ </section>`;
+function bindOutline(){
+ const holder=$('.catalogue');
+ holder.querySelectorAll('a').forEach((a,i)=>{a.id='outline-link-'+i});
+ for(const id of history.state?.openFolders||[]){const d=document.getElementById(id);if(d)d.open=true}
+ $('#collapse').onclick=()=>{holder.querySelectorAll('details').forEach(d=>d.open=false)};
+ holder.onclick=ev=>{
+  const a=ev.target.closest('a');if(!a)return;
+  history.replaceState({anchor:a.id,scroll:scrollY,treeQuery,openFolders:[...holder.querySelectorAll('details[open]')].map(d=>d.id)},'');
+ };
+}
+const selections=()=>[
+ [t('评分与奖次','Scores and prizes'),t('肖邦大赛第三轮的排序，到决赛还一样吗？','How did the Chopin Competition change between Stage III and the final?'),['chopin-2025-stage3','chopin-2025-jury']],
+ [t('速度与稳定性','Speed and consistency'),t('一次最快和五次平均，榜首是同一个人吗？','Who tops the fastest single solve and the average of five?'),['wca-333','wca-333-average']],
+ [t('满分与并列','Perfect scores and ties'),t('同年的数学和化学奥赛，榜首各有几个人？','How many contestants shared first place in each Olympiad?'),['imo-2026-individual','icho-2026-individual']],
+ [t('个人与合作','People and partnerships'),t('哪些成果由多人共同署名？','Which advances were credited to more than one person?'),['nobel-2023-attosecond-physics','ieee-2025-electromagnetics']]
+];
+function explore(){
+ document.title=t('探索','Explore')+' · Human Atlas';
+ v.innerHTML=directory();
+ bindDirectory();
+}
+const directory=()=>`<section class="section" id="directory" aria-labelledby="index-title">
+ <div class="headrow"><h1 id="index-title">${t('探索','Explore')}</h1><div class="coverage">${t('可复算榜','Ranked')} <b>${count('ranked')}</b>　${t('在线榜','Live')} <b>${count('live')}</b>　${t('档案','Archives')} <b>${count('record')}</b>　${t('外部','External')} <b>${count('external')}</b></div></div>
  <div class="filters"><label class="search"><span aria-hidden="true">⌕</span><input id="q" type="search" placeholder="${t('搜索人物、作品或领域','Search people, works or fields')}" aria-label="${t('搜索人物、作品或领域','Search people, works or fields')}"></label>
  <select id="group" aria-label="${t('领域','Field')}"><option value="">${t('所有领域','All fields')}</option>${groups.map(g=>'<option value="'+e(g)+'">'+e(group(g))+'</option>').join('')}</select>
  <select id="kind" aria-label="${t('状态','Status')}"><option value="published">${t('已收录','Published')}</option><option value="">${t('全部（含待建）','All incl. proposed')}</option>${Object.entries(labels()).map(([k,n])=>'<option value="'+k+'">'+n+' ('+num(count(k))+')</option>').join('')}</select></div>
+ <div class="explore-nav"><a href="#explore/all">${t('查看全部收录','All published lists')}</a><a href="#explore/unfiled">${t('尚未归入目录','Unclassified')}</a><a href="#directory">${t('按层级浏览','Browse by subject')}</a></div>
  <div class="searchnote"><p id="total" aria-live="polite"></p><button id="reset" type="button">${t('重置筛选','Reset filters')}</button></div>
+ <div class="tree curated">${selections().map(([label,question,ids])=>'<section><h2>'+label+'</h2><p>'+question+'</p><ul>'+ids.map(id=>byId.get(id)).filter(Boolean).map(listLink).join('')+'</ul></section>').join('')}</div>
  <div id="cards"></div><div class="pagination"><button type="button" class="button" id="prev">← ${t('上一页','Previous')}</button><span id="counter" class="mono"></span><button type="button" class="button" id="next">${t('下一页','Next')} →</button></div></section>`;
 const priority=[...features,'worldskills-lyon-2024-cabinetmaking','nobel-physics','paris24-swimming','fide-open','ath-100-women','chess-blitz','olympic-art-literature','moma-photograph','se-robotics'];
 function bindDirectory(){
@@ -70,10 +153,15 @@ function bindDirectory(){
  function render(){
   q.value=filters.q;g.value=filters.group;k.value=filters.kind;
   const terms=fold(filters.q).trim().split(/\s+/).filter(Boolean);
+  const show=!!(terms.length||filters.mode||filters.group||filters.kind!=='published');
+  $('.curated').hidden=show;$('#cards').hidden=!show;$('.pagination').hidden=!show;
+  $('#reset').hidden=!show;
+  if(!show){$('#total').textContent=t('从一个问题出发','Start with a question');return}
   const matches=[];
   for(const b of boards){
+   if(filters.mode==='unfiled'&&(boardBranches.has(b.id)||b.kind==='planned'))continue;
    if((filters.group&&b.group!==filters.group)||(filters.kind==='published'?b.kind==='planned':filters.kind&&b.kind!==filters.kind))continue;
-   const meta=searchData.get(b.id)+' '+fold(group(b.group));
+   const meta=searchData.get(b.id)+' '+fold(group(b.group)+' '+pathTo(boardBranches.get(b.id)).map(n=>n.zh+' '+n.en).join(' '));
    const missing=terms.filter(term=>!meta.includes(term));
    const person=missing.length?b.rows?.find(r=>missing.every(term=>fold([r.name,r.value,r.detail,r.detailEn].join(' ')).includes(term))):null;
    if(missing.length&&!person)continue;
@@ -81,14 +169,25 @@ function bindDirectory(){
    matches.push({b,person,order:pos>=0?pos:20+['ranked','live','record','external','planned'].indexOf(b.kind)});
   }
   matches.sort((a,b)=>a.order-b.order);
-  const size=16,pages=Math.max(1,Math.ceil(matches.length/size));filters.p=Math.min(filters.p,pages-1);
-  $('#total').textContent=num(matches.length)+t(' 个结果 · 仅检索已收录的署名，待建领域需另选',' results · Names from indexed records only. Proposed fields are opt-in.');
-  $('#cards').innerHTML=matches.slice(filters.p*size,filters.p*size+size).map(({b,person})=>'<a class="card" id="go-'+e(b.id)+'" href="#board/'+encodeURIComponent(b.id)+'"><span class="domain">'+e(group(b.group))+'</span><strong>'+e(name(b))+'</strong><span class="person">'+e(person?.name??(b.kind==='planned'?'':b.id==='rss-rbo-hand-2'?'Deimel & Brock':b.rows?.[0]?.name??b.source))+'</span>'+badge(b)+'<span class="arrow" aria-hidden="true">→</span></a>').join('')||'<p class="empty">'+t('没有匹配结果。试试英文名或扩大筛选范围。','No matches. Try another spelling or widen your filters.')+' <a class="link" href="#contribute">'+t('提名新领域','Propose a field')+'</a></p>';
+  const size=42,pages=Math.max(1,Math.ceil(matches.length/size));filters.p=Math.min(filters.p,pages-1);
+  const start=filters.p*size,slice=matches.slice(start,start+size);
+  const range=pages>1?(start+1)+'–'+(start+slice.length)+' / ':'';
+  $('.pagination').hidden=pages<=1;
+  $('#total').textContent=(filters.mode==='unfiled'?t('尚未归入目录 · ','Unclassified · '):'')+range+num(matches.length)+t(' 个结果 · 仅检索已收录的署名，待建领域需另选',' results · Names from indexed records only. Proposed fields are opt-in.');
+  $('#cards').innerHTML=slice.map(({b,person})=>{
+   const credit=person?.name??(b.kind==='planned'?'':b.id==='rss-rbo-hand-2'?'Deimel & Brock':b.rows?.[0]?.name??b.source);
+   return '<a class="card" id="go-'+e(b.id)+'" href="#board/'+encodeURIComponent(b.id)+'"><strong>'+e(name(b))+'</strong>'+badge(b)+'<span class="index-meta">'+e(group(b.group))+(credit?' · <span>'+e(credit)+'</span>':'')+'</span></a>';
+  }).join('')||'<p class="empty">'+t('没有匹配结果。试试英文名或扩大筛选范围。','No matches. Try another spelling or widen your filters.')+' <a class="link" href="#contribute">'+t('提名新领域','Propose a field')+'</a></p>';
   $('#counter').textContent=(filters.p+1)+' / '+pages;
   prev.disabled=!filters.p;next.disabled=filters.p+1>=pages;
  }
  for(const [el,key] of [[q,'q'],[g,'group'],[k,'kind']])el.addEventListener(el===q?'input':'change',()=>{filters[key]=el.value;filters.p=0;render()});
- $('#reset').onclick=()=>{Object.assign(filters,{q:'',group:'',kind:'published',p:0});render();q.focus()};
+ $('#reset').onclick=()=>{Object.assign(filters,{mode:'',q:'',group:'',kind:'published',p:0});history.replaceState(null,'','#explore');render();q.focus()};
+ $('#directory').querySelectorAll('a').forEach((a,i)=>{a.id='explore-link-'+i});
+ $('#directory').onclick=ev=>{const a=ev.target.closest('a');if(!a||a.matches('.card'))return;
+  if(a.hash===location.hash&&a.hash.startsWith('#explore/')){ev.preventDefault();history.replaceState(null,'');route();return}
+  history.replaceState({scroll:scrollY,anchor:a.id,atlasFilters:{...filters}},'')
+ };
  for(const [button,n] of [[prev,-1],[next,1]])button.onclick=()=>{filters.p+=n;render();$('#directory').scrollIntoView();$('#cards a')?.focus({preventScroll:true})};
  $('#cards').onclick=ev=>{const a=ev.target.closest('a.card');if(a)history.replaceState({scroll:window.scrollY,anchor:a.id,atlasFilters:{...filters}},'')};
  render();
@@ -117,15 +216,27 @@ function readPrior(id){try{return JSON.parse(localStorage.getItem(priorKey(id)))
 function storePrior(id,d){try{localStorage.setItem(priorKey(id),JSON.stringify(d))}catch{}}
 let current, interval;
 function rows(list,b){
- const comp=computed(b);
- return list.map(r=>{
- const more=t(r.detail,r.detailEn||r.detail?.replace(/金/g,'G').replace(/银/g,'S').replace(/铜/g,'B'));
- const val=t(r.value,r.valueEn??r.value);
- const a=fold(filters.q).trim().split(/\s+/).some(word=>word&&fold(r.name).includes(word));
- const explanation=comp?t(r.explanation,metric(b)+': '+val+'. '+(b.direction==='asc'?'Lower':'Higher')+' is better. '+(r.rank-1)+' ahead in this sample; '+(r.tied?'tied at ':'')+'#'+r.rank+'.'+(r.previousRank?' Previous rank: #'+r.previousRank+'.':'')):'';
- const math=b.id==='wca-333-average'&&r.id==='2019WANY36'&&r.value===3.51&&!more?t('去掉 3.39 和 4.61 秒，','Discard 3.39 and 4.61 seconds. ')+'(3.68 + 3.41 + 3.45) ÷ 3 ≈ 3.51 s. ':'';
- return '<div class="row'+(a?' hit':'')+'"><span class="rank">'+(comp?pad(r.rank):'·')+'</span><span class="name">'+(r.link?link(r.link,r.name):e(r.name))+'</span><span class="metric">'+e(val)+(b.unit?' '+e(unit(b)):'')+(more?'<small>'+e(more)+'</small>':'')+(r.delta?'<small>'+(r.delta>0?'↑ ':'↓ ')+Math.abs(r.delta)+'</small>':'')+'</span>'+(comp?'<details class="explain"><summary>'+t('名次依据','Why this rank?')+'</summary><p>'+e(math+explanation)+' '+(r.evidence?link(r.evidence,b.ruleStatus==='trial'?t('核对该届赛果','Edition results'):t('原始证据','Source evidence')):'')+'</p></details>':'')+'</div>';
+ const jury=b.id==='chopin-2025-jury',comp=computed(b);
+ const proofs=[],ledger=sourceLedger(b,list);
+ const body=list.map((r,i)=>{
+  const val=jury?r.publishedScore??'—':t(r.value,r.valueEn??r.value);
+  const amount=Number.isFinite(val)&&(b.unit==='秒'||b.id.startsWith('chopin-')||b.id==='icho-2026-individual')?val.toFixed(2):val;
+  const more=t(r.detail,r.detailEn||'');
+  const hit=fold(filters.q).trim().split(/\s+/).some(word=>word&&fold(r.name).includes(word));
+  const {source,profile}=ledger.entries[i];
+  const src=source?.url;
+  const human=r.name.match(/^(.+?) \((.+)\)$/);
+  const who=human?t(human[2],human[1]):r.name;
+  if(comp){
+   const detail=t(r.explanation,metric(b)+': '+amount+'. '+(b.direction==='asc'?'Lower':'Higher')+' is better. '+(r.rank-1)+' ahead; '+(r.tied?'tied at ':'')+'#'+r.rank+'.'+(r.previousRank?' Previous rank: #'+r.previousRank+'.':''));
+   proofs.push('<li><b>'+e(r.name)+'</b> · '+e(detail)+(more?' '+e(more):'')+' '+link(src||b.url,t('出处','Source'))+'</li>');
+  }
+  return `<tr${hit?' class="hit"':''}>${comp||jury?'<td class="place">'+e(jury?r.officialPrize??'—':r.rank)+'</td>':''}<th scope="row">${profile?'<a href="'+safe(profile)+'" target="_blank" rel="noopener noreferrer">'+e(who)+'</a>':e(who)}${!comp&&!jury&&more?'<small>'+e(more)+'</small>':''}</th><td class="amount">${e(amount)}${r.delta?'<small>'+(r.delta>0?'↑':'↓')+Math.abs(r.delta)+'</small>':''}</td><td class="cite">${source?'<a href="'+safe(src)+'" target="_blank" rel="noopener noreferrer" aria-label="'+e(r.name)+' · '+t('来源','Source')+' '+source.number+'">['+source.number+']</a>':'—'}</td></tr>`;
  }).join('');
+ const measure=jury?t('公布分数','Score'):metric(b)+(b.unit?' ('+unit(b)+')':'');
+ return `<table><caption>${e(name(b))}</caption><thead><tr>${comp||jury?'<th scope="col" class="place">'+(jury?t('奖次','Prize'):t('名次','Rank'))+'</th>':''}<th scope="col">${/^(se|chess)-/.test(b.id)?t('账号','Account'):t('姓名','Name')}</th><th class="amount" scope="col">${e(measure)}</th><th class="cite" scope="col">${t('来源','Ref.')}</th></tr></thead><tbody>${body}</tbody></table>
+ ${numberedSources(ledger,b)}
+ ${proofs.length?'<details><summary>'+t('逐人名次依据','Individual rank calculations')+' ('+proofs.length+')</summary><ul>'+proofs.join('')+'</ul></details>':''}`;
 }
 let feed,waiting,backoff=0;
 async function readFeed(){
@@ -150,18 +261,36 @@ async function refresh(b){
  if(!list.length)throw Error();
  const input=spec(b,list,new Date(time).toISOString()),prev=readPrior(b.id)??spec(b,b.rows,b.asOf??built);
  let ranked;try{ranked=rankBoard(input,prev)}catch{ranked=rankBoard(input)}
- $('#rows').innerHTML=rows(ranked.rows,b);storePrior(b.id,input);
+ $('#rows').innerHTML=rows(ranked.rows,b);$('#size').textContent=ranked.rows.length;storePrior(b.id,input);
  status.textContent=t('上次获取：','Last fetched: ')+new Date(time).toLocaleString(t('zh-CN','en-US'));
  }catch{status.textContent=t('刷新失败，显示快照：','Refresh failed. Snapshot: ')+(readPrior(b.id)?.asOf??b.asOf??built)}
  finally{button.disabled=false}
 }
+const rounds=id=>id.startsWith('chopin-2025-')?'<div class="rounds">'+[
+ ['chopin-2025-stage3',t('第三轮累计分','Stage III totals')],
+ ['chopin-2025-jury',t('决赛授奖','Final awards')]
+ ].map(([key,title])=>'<a href="#board/'+key+'" '+(id===key?'aria-current="page"':'')+'>'+title+'</a>').join('')+'</div>':'';
 function board(id){
  const b=byId.get(id);if(!b){v.innerHTML=page('<h1>'+t('找不到榜单','Board not found')+'</h1>');return}
  current=id;document.title=name(b)+' · Human Atlas';
  let list=initialRows(b);
  if(b.kind==='live'){try{const cache=readPrior(id);if(cache?.id===id&&cache.rows.length)list=rankBoard(cache).rows}catch{}}
  const notes=t(b.attribution,b.attributionEn??b.attribution);
- const body=list?.length?'<div class="panel"><div class="row tablehead"><span>'+ (computed(b)?t('名次','Rank'):'')+'</span><span>'+t('署名与证据','Credit & source')+'</span><span>'+e(metric(b))+'</span></div><div id="rows">'+rows(list,b)+'</div></div>':b.kind==='external'?'<div class="panel"><h2>'+t('在原站查看完整结果','View results at the source')+'</h2>'+link(b.url,b.source)+'</div>':'<div class="panel"><h2>'+t('待建立榜单','Proposed field')+'</h2><p>'+t('尚未确定证据、比较范围和复核方法。缺少记录不代表没有高手。','Evidence, scope and review rules are not yet established. An empty field is not an assessment of ability.')+'</p></div>';
+ if(list?.length){
+  const jury=id==='chopin-2025-jury';
+  v.innerHTML=`<section class="wrap ledger"><div class="trail">${boardTrail(id)}<a href="./reference.html#board/${e(id)}">${t('文献版','Reference edition')}</a></div>
+  <h1>${e(name(b))}</h1>
+  ${rounds(id)}
+  <div class="stamp"><span><b id="size">${list.length}</b>${t(' 条记录',' entries')}</span>${b.kind==='live'?'<button id="refresh">'+t('刷新排名','Refresh')+'</button><span id="feed-state" role="status"></span>':''}</div>
+  ${sourceReceipt(b,list,built)}
+  <div id="rows">${rows(list,b)}</div>
+  <div class="basis"><h2>${t('范围与方法','Scope and method')}</h2><p>${e(description(b))}</p>${notes?'<p>'+e(notes)+'</p>':''}
+  ${b.licenseUrl?link(b.licenseUrl,t('数据许可','Terms')):''} ${b.rawSource?link(b.rawSource,t('原始资料','Source file')):''}
+  <div class="actions"><a class="link" href="#contribute/${encodeURIComponent(id)}">${t('补充证据','Contribute evidence')} →</a><a class="link" href="#method">${t('查看规则','Methodology')}</a></div></div></section>`;
+  if(b.kind==='live'){$('#refresh').onclick=()=>refresh(b);refresh(b);interval=setInterval(()=>{if(!document.hidden)refresh(b)},120000)}
+  return;
+ }
+ const body=b.kind==='external'?'<div class="panel"><h2>'+t('在原站查看完整结果','View results at the source')+'</h2>'+link(b.url,b.source)+'</div>':'<div class="panel"><h2>'+t('待建立榜单','Proposed field')+'</h2><p>'+t('尚未确定证据、比较范围和复核方法。缺少记录不代表没有高手。','Evidence, scope and review rules are not yet established. An empty field is not an assessment of ability.')+'</p></div>';
  v.innerHTML=page(`<div class="eyebrow">${e(group(b.group))}　/　${badge(b)}</div><h1>${e(name(b))}</h1><p class="lead">${e(description(b))}</p>
  <div class="facts">${b.url?link(b.url,b.source):''}${b.licenseUrl?link(b.licenseUrl,t('数据许可','Data terms')):''}${b.directoryCode?'O*NET '+e(b.directoryCode):''}${b.asOf?t('快照 ','Snapshot ')+e(b.asOf.slice(0,10)):''}${b.rawSource?link(b.rawSource,t('原始资料','Source file')):''}</div>
  ${notes?'<p class="mut">'+e(notes)+'</p>':''}
@@ -193,7 +322,7 @@ function draft(key){
 }
 function chrome(){
  document.documentElement.lang=t('zh-CN','en');
- $('.nav').innerHTML=`<a class="brand" href="#home"><svg width="52" height="52" viewBox="0 0 60 60" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.5"><g transform="rotate(30 30 30)"><circle cx="30" cy="30" r="28"/><ellipse cx="30" cy="30" rx="19" ry="28"/><ellipse cx="30" cy="30" rx="7" ry="28"/><path d="M2 30H58M6 16Q30 21 54 16M6 44Q30 39 54 44"/></g></svg>Human Atlas</a><nav><a href="#directory"><svg width="16" height="16" viewBox="0 0 20 20" stroke="currentColor" stroke-width="2" fill="none" aria-hidden="true"><circle cx="8" cy="8" r="6"/><path d="m12 12 6 6"/></svg> ${t('搜索人物与榜单','Search')}</a><a href="#method">${t('排名规则','Method')}</a><a href="#contribute">${t('提名','Contribute')}</a></nav><button id="language" type="button" aria-label="${t('Switch to English','切换到中文')}">${t('EN','中文')}</button>`;
+ $('.nav').innerHTML=`<a class="brand" href="#subjects">Human Atlas <span lang="zh-CN">人类殿堂</span></a><nav><a href="#subjects">${t('分类','Topics')}</a><a href="#directory">${t('索引','Index')}</a><a href="#explore">${t('探索','Explore')}</a><a href="#method">${t('规则','Method')}</a><a href="#contribute">${t('提名','Contribute')}</a></nav><button id="language" type="button" aria-label="${t('Switch to English','切换到中文')}">${t('EN','中文')}</button>`;
  $('footer').innerHTML='<a href="#home">Human Atlas ↑</a><a href="#method">'+t('规则与来源','Method & sources')+'</a>'+link(base,'GitHub');
  $('#language').onclick=()=>{
  const values=$('#draft')?Object.fromEntries(new FormData($('#draft'))):null;
@@ -210,13 +339,19 @@ function route(preserve=false){
  const [screen,id]=location.hash.slice(1).split('/');
  let decoded='';try{decoded=decodeURIComponent(id??'')}catch{}
  document.title=t('人类名人堂','Human Atlas')+' · '+t('Human Atlas','People & achievements');
- if(!preserve&&screen==='field')Object.assign(filters,{q:'',group:groups.includes(decoded)?decoded:'',kind:'published',p:0});
- if(!preserve&&(screen==='field'||!screen||screen==='home'||screen==='directory')&&history.state?.atlasFilters)Object.assign(filters,history.state.atlasFilters);
- if(screen==='board')board(decoded);else if(screen==='method')method();else if(screen==='contribute')draft(decoded);else home();
+ if(!preserve&&['explore','field'].includes(screen)){
+  let q='';if(id==='find')try{q=decodeURIComponent(location.hash.split('/').slice(2).join('/'))}catch{}
+  Object.assign(filters,{mode:screen==='field'||id==='all'?'all':id==='unfiled'?'unfiled':'',q,group:groups.includes(decoded)?decoded:'',kind:'published',p:0});
+ }
+ if(!preserve&&(screen==='field'||screen==='explore'||!screen||screen==='home'||screen==='subjects'||screen==='directory')&&history.state?.atlasFilters)Object.assign(filters,history.state.atlasFilters);
+ if(screen==='board')board(decoded);else if(screen==='method')method();else if(screen==='contribute')draft(decoded);else if(screen==='explore'||screen==='field')explore();else if(screen==='directory'){document.title=t('领域索引','Subject index')+' · Human Atlas';v.innerHTML=outlineIndex();bindOutline()}else subjects(screen==='subject'?decoded:'',preserve);
+ for(const a of document.querySelectorAll('.nav nav a')){
+  if(a.hash==='#'+(screen==='home'||!screen||screen==='subject'?'subjects':screen))a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');
+ }
  if(preserve)return;
  const prev=history.state;
  if(prev?.anchor&&document.getElementById(prev.anchor)){window.scrollTo(0,prev.scroll);document.getElementById(prev.anchor).focus({preventScroll:true});return}
- if(screen==='directory'||screen==='field'){$('#directory').scrollIntoView();$('#q').focus({preventScroll:true})}
+ if(screen==='explore'||screen==='field'){scrollTo(0,0);if(id==='find')$('#q').focus({preventScroll:true});else v.focus({preventScroll:true})}
  else{window.scrollTo(0,0);if(screen)v.focus({preventScroll:true})}
 }
 if('scrollRestoration' in history)history.scrollRestoration='manual';

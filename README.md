@@ -2,7 +2,7 @@
 
 A bilingual public atlas of documented human achievement. A searchable taxonomy is not a ranking. Human Atlas distinguishes measured standings, official prizes and work credits. No universal score, fabricated placement, or anonymous popularity voting.
 
-[Open the public atlas](https://abbott400097.github.io/human-atlas/) · [榜单口径 / Board rules](BOARD-RULES.md)
+[Open the public atlas](https://human-atlas-world.bingxi424286.chatgpt.site/) · [GitHub Pages](https://abbott400097.github.io/human-atlas/) · [榜单口径 / Board rules](BOARD-RULES.md) · [数据出处 / Data provenance](DATA-PROVENANCE.md)
 
 ## Run
 The deployed static site lives in dist/. Rebuild with Python 3 (standard library only):
@@ -11,7 +11,7 @@ The deployed static site lives in dist/. Rebuild with Python 3 (standard library
   3. Serve dist with any static HTTP server. For local development, python3 -m http.server 8080 --directory dist.
   4. Run `node --check dist/app.js` and `node --test tests/*.test.mjs`.
 
-The browser uses bundled snapshots. Raw archives belong in ignored `data/`; checked-in editorial records in `snapshots/editorial-records.json` are included by both the merge and full build.
+The browser uses bundled snapshots. Raw archives belong in ignored `data/`; checked-in editorial records in `snapshots/editorial-records.json` and `snapshots/curated-provenance.json` are included by both the merge and full build.
 
 ## Protocol
 The browser checks Lichess on board open and every two minutes while visible. A build-time snapshot is the fallback. This is not an unattended server ingestion service. Nobel Prize pages display award history, not rankings. External boards link to the authority's result without claiming the list has been imported. The majority of entries are unranked directory entries, not estimates of who is best. The evidence intake saves a draft locally and exports JSON. It does not transmit it or make it public.

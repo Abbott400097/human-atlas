@@ -17,6 +17,11 @@ def expansion(boards):
         assert record['id'] not in seen or seen[record['id']].get('edition')=='editorial-2026-12',record['id']
         assert all('rank' not in row for row in record['rows']),record['id']
         seen[record['id']]={**record,'edition':'editorial-2026-12'}
+    for board in json.loads((root/'snapshots'/'curated-provenance.json').read_text()):
+        assert board['kind'] in {'ranked','record'} and board['rows'] and board.get('attribution'),board['id']
+        old=seen.get(board['id'])
+        assert old is None or old.get('url')==board['url'],board['id']
+        seen[board['id']]=board
     return [localize(b) for b in seen.values()]
 if __name__=='__main__':
     dest=root/'dist'/'catalog.json'
