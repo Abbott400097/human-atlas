@@ -20,3 +20,7 @@ The updated tree passes 13 catalog/ranking regression tests. An independent revi
 - More non-sports fields need independent sources with verified coverage and reuse rights. Good candidates are trades, conservation, medicine, and different regional arts; neither organization names nor account handles should be passed off as verified individuals.
 - Editorial records currently highlight selected awards or credits, not every entrant or contributor. Shared credit is not evidence of equal contribution.
 - Evidence intake remains local export and optional public issue filing, not a staffed moderation or correction system. Do not claim ongoing human review or live refresh for fixed snapshots.
+
+## Permanent hall follow-up
+
+Replaced the single-subject editorial cover with four equal architectural bays for piano, attosecond physics, speedcubing and cabinetmaking. The artwork is original illustrative geometry; the text links to the corresponding people, credited achievements and sources. The bays are not positions in an overall rank. The independent reviewer identified several people at first glance and followed the WCA exhibit to the exact final; checked keyboard return, language change on the same record, and two-column reflow at effective 305/375 CSS-pixel widths. A short light-on-dark load flash noticed in review is addressed by a matching loading color.

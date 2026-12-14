@@ -1,6 +1,6 @@
 import {rankBoard} from './scoring.mjs';
 import {t,toggle,group,metric,unit,name,english,description} from './locale.js';
-import {art} from './plates.js';
+import {art} from './plates.js?v=hall-1';
 const $=s=>document.querySelector(s),v=$('#view');
 const data=await fetch('./catalog.json').then(r=>{if(!r.ok)throw Error('catalog');return r.json()}).catch(()=>null);
 if(!data){v.innerHTML='<p class="wrap">请刷新重试。 / Please reload to retry.</p>';throw Error('catalog unavailable')}
@@ -16,27 +16,22 @@ const when=new Date(built).toISOString().slice(0,10);
 const page=s=>'<section class="wrap page"><a href="#directory" class="breadcrumb">← '+t('领域索引','Index')+'</a>'+s+'</section>';
 const base='https://github.com/Abbott400097/human-atlas';
 const features=['chopin-2025-jury','f1-racewins','wca-333-average','india-national-film-editing-2024','nobel-2023-attosecond-physics','rss-rbo-hand-2'];
-let selected=0;
-function feature(i){
- const b=byId.get(features[i]);
- const facts=[
- [t('钢琴演奏','Piano'), 'Eric Lu', t('第十九届肖邦国际钢琴比赛 · 第一奖','First prize · 19th Chopin Competition'),t('华沙，2025。84 位钢琴家登台，11 人进入决赛。评委会如何在分数之外决定奖项？','Warsaw, 2025. Of 84 pianists, 11 made the final. Why don’t the jury’s prizes follow the scores exactly?')],
- [t('赛车','Formula 1'),b.rows[0].name,t('F1 大奖赛 · '+b.rows[0].value+' 场胜利',b.rows[0].value+' Grand Prix wins'),t('这是车手生涯正赛胜场的累计，不校正参赛次数、赛车或年代。','A career total, unadjusted for starts, equipment or era.')],
- [t('魔方','Speedcubing'),t('王艺衡','Yiheng Wang'),t('三阶魔方 · 平均 3.51 秒','3×3×3 cube · 3.51 seconds'),t('五次还原，去掉最快和最慢两次。剩下的三个成绩如何决定名次？','Five solves. Discard the fastest and slowest. The remaining three decide the average.')],
- [t('剪辑','Film editing'),'R. Kalaivannan',t('《Amaran》· 最佳长片剪辑','Amaran · Best Editing, Feature'),t('印度第 72 届国家电影奖。长片和非长片的剪辑分别授奖。','India’s 72nd National Film Awards recognize editors of features and non-features separately.')],
- [t('物理','Physics'),'Anne L’Huillier',t('2023 年诺贝尔物理学奖 · 共同得主','Co-laureate · 2023 Nobel Prize in Physics'),t('从稀有气体中的高次谐波到阿秒光脉冲。三位物理学家分别做了什么？','From high harmonics in noble gases to attosecond light pulses. What did each physicist discover?')],
- [t('机器人','Robotics'),'Deimel & Brock',t('RBO Hand 2 · RSS 时间检验奖','RBO Hand 2 · RSS Test of Time Award'),t('Raphael Deimel 和 Oliver Brock 共同署名的灵巧手研究，发表十二年后获奖。','Raphael Deimel and Oliver Brock’s work on a compliant robotic hand was recognized twelve years after publication.')]];
- return {b,f:facts[i]};
-}
-function exhibit(){
- const {b,f}=feature(selected);
- $('#folio').innerHTML='<div class="intro"><div class="eyebrow"><span class="spot"></span>'+t('本期人物','In focus')+'　/　'+f[0]+'</div><h1 class="'+(f[1].length>9?'long':'')+'">'+e(f[1])+'</h1><h2>'+e(f[2])+'</h2><p>'+e(f[3])+'</p><a class="primary button" href="#board/'+b.id+'">'+(computed(b)?t('看完整排名','View standings'):t('查看获奖记录','View the record'))+'　→</a></div><div class="plate" aria-hidden="true">'+art(selected)+'<span>FIG. '+pad(selected+1)+' / 06</span></div>';
- document.querySelectorAll('.switcher button').forEach((button,i)=>button.setAttribute('aria-pressed',String(i===selected)));
-}
 function home(){
- v.innerHTML='<div class="wrap"><div class="strap"><strong>'+t('人类名人堂','Human Atlas')+'</strong><span>'+t('按领域查成绩，按作品找人','Records, prizes and the people behind them')+'</span><time>'+when.replaceAll('-','.')+'</time></div><section id="folio" aria-live="polite"></section><div class="switcher" role="group" aria-label="'+t('切换精选领域','Featured fields')+'">'+features.map((_,i)=>'<button type="button"><small>'+pad(i+1)+'</small>'+feature(i).f[0]+'</button>').join('')+'</div></div>'+directory();
- document.querySelectorAll('.switcher button').forEach((button,i)=>button.onclick=()=>{selected=i;exhibit()});
- exhibit();bindDirectory();
+ const works=[
+ ['chopin-2025-jury',t('钢琴演奏','Piano'),'Eric Lu',t('2025 肖邦国际钢琴比赛','Chopin Competition, 2025'),t('第一奖','First prize'),t('评委会授奖','Jury awards')],
+ ['nobel-2023-attosecond-physics',t('阿秒物理','Attosecond physics'),'Anne L’Huillier',t('2023 诺贝尔物理学奖','Nobel Prize in Physics, 2023'),t('共同得主','Co-laureate'),t('诺奖档案','Nobel archive')],
+ ['wca-333-average',t('魔方速拧','Speedcubing'),t('王艺衡','Yiheng Wang'),t('三阶魔方 · 五次还原','3×3×3 cube, five solves'),t('平均 3.51 秒','3.51 s average'),t('WCA 成绩榜','WCA standings')],
+ ['worldskills-lyon-2024-cabinetmaking',t('家具制作','Cabinetmaking'),'Yun-Rong Tsai',t('2024 里昂世界技能大赛','WorldSkills Lyon, 2024'),t('金牌 · 750 分','Gold · 750 points'),t('官方成绩册','Official results')]
+ ];
+ v.innerHTML=`<section class="hall" aria-labelledby="hall-title"><div class="wrap">
+ <h1 id="hall-title">${t('人类名人堂','Hall of Fame')}</h1>
+ <div class="arcade">${works.map(([id,field,person,event,award,source],i)=>`<a class="alcove" href="#board/${id}" id="hall-${i}">
+ <div class="vault">${art(i)}</div><span class="discipline">${field}</span>
+ <h2>${person}</h2><p>${event}<br><strong>${award}</strong></p>
+ <span class="citation">${source} <span aria-hidden="true">→</span></span></a>`).join('')}</div>
+ <p class="inscription">${t('人物并列陈列，仅在各自领域内排名或授奖。','Each field has its own awards or standings. There is no overall ranking.')}</p></div></section>`+directory();
+ $('.arcade').onclick=ev=>{const a=ev.target.closest('.alcove');if(a)history.replaceState({scroll:window.scrollY,anchor:a.id,atlasFilters:{...filters}},'')};
+ bindDirectory();
 }
 const groups=[...new Set(boards.map(b=>b.group))].sort((a,b)=>a.localeCompare(b,'zh'));
 const fold=x=>String(x).normalize('NFD').replace(/[\u0300-\u036f’']/g,'').toLowerCase();
